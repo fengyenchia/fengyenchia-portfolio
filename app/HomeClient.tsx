@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import TextType from "@/app/_components/TextType";
-import styles from "./_components/HomeTitle.module.css";
+import TechText from "./_components/TechText";
 
 interface Profile {
   id: string;
@@ -12,32 +11,13 @@ interface Profile {
   motto: string;
 }
 
-const surname = "Feng";
+const name = "Yen-Chia, Feng";
 
 export default function HomeClient({ profile }: { profile: Profile[] }) {
-  const [playRefraction, setPlayRefraction] = useState(false);
-
-  useEffect(() => {
-    let secondFrame = 0;
-    const firstFrame = requestAnimationFrame(() => {
-      secondFrame = requestAnimationFrame(() => setPlayRefraction(true));
-    });
-
-    return () => {
-      cancelAnimationFrame(firstFrame);
-      cancelAnimationFrame(secondFrame);
-    };
-  }, []);
-
   return (
     <div className="flex flex-col justify-center items-center gap-8 md:gap-12 w-full h-full text-center text-gray-500">
-        <h1 className="hero-title">
-            Yen-Chia,{" "}
-            <span className={styles.refracted} data-play-refraction={playRefraction ? "" : undefined}>
-                <span className={styles.echo} aria-hidden="true" data-text={surname} />
-                <span className={styles.echo} aria-hidden="true" data-text={surname} />
-                {surname}
-            </span>
+        <h1 className="hero-title" aria-label={name}>
+            <TechText text={name} />
         </h1>
         <div className="hero-motto pb-2">
             <TextType 
