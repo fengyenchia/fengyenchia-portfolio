@@ -17,7 +17,7 @@ generator client {
 }
 
 model Profile {
-  id          String   @id @default(uuid())
+  id          String   @id @default(dbgenerated("gen_random_uuid()"))
   name        String
   description String
   imgSrc      String
@@ -25,32 +25,32 @@ model Profile {
 }
 
 model About_Content {
-  id          String   @id @default(uuid())
+  id          String   @id @default(dbgenerated("gen_random_uuid()"))
   description String
 }
 
 model About_Education {
-  id          String   @id @default(uuid())
+  id          String   @id @default(dbgenerated("gen_random_uuid()"))
   school      String
   department  String
   year        String
 }
 
 model About_Experience {
-  id          String   @id @default(uuid())
+  id          String   @id @default(dbgenerated("gen_random_uuid()"))
   role        String
   description String?
   year        String
 }
 
 model About_Skill {
-  id          String   @id @default(uuid())
+  id          String   @id @default(dbgenerated("gen_random_uuid()"))
   category    String
   tags        String[]
 }
 
 model DesignProjects {
-  id          String   @id @default(uuid())
+  id          String   @id(map: "DesignProject_pkey") @default(dbgenerated("gen_random_uuid()"))
   title       String
   description String
   imgSrc      String
@@ -59,7 +59,7 @@ model DesignProjects {
 }
 
 model ProgrammingProjects {
-  id                 String   @id @default(uuid())
+  id                 String   @id(map: "ProgrammingProject_pkey") @default(dbgenerated("(gen_random_uuid())::text"))
   title              String
   year               String
   description        String
@@ -71,7 +71,7 @@ model ProgrammingProjects {
 }
 
 model ThreeDWorks {
-  id                 String   @id @default(uuid())
+  id                 String   @id @default(dbgenerated("gen_random_uuid()"))
   title              String
   year               String
   videoUrl           String

@@ -61,7 +61,7 @@ components/                      # 跨頁共用導覽、Footer、動畫與按鈕
 lib/db.ts                        # Prisma Client 單例
 prisma/
 ├── schema.prisma                # PostgreSQL schema
-├── migrations/                  # 結構變更紀錄
+├── migrations/0_baseline/       # 空白 Supabase 專案的初始 migration
 └── seed.ts                      # 開發資料初始化
 public/                          # 圖片、影片與 Open Graph 圖片
 ```
@@ -136,7 +136,11 @@ pnpm prisma db seed
 
 ## 資料庫變更
 
-修改 `prisma/schema.prisma` 後，請先備份資料庫，再建立並檢查 migration。正式環境的 migration 應由部署流程或資料庫管理者執行；請勿在含正式內容的資料庫使用 `prisma migrate reset`。
+新 Supabase 專案使用 `pnpm exec prisma migrate deploy` 套用 [初始 migration](prisma/migrations/0_baseline/migration.sql)。它會建立八張內容表、UUID 預設值和公開讀取政策，並登記 migration。初始化後需另行匯入個人簡介和作品資料。
+
+既有 Supabase 專案若已具備相同結構，需在比對實際結構與 `_prisma_migrations` 後執行一次 `pnpm exec prisma migrate resolve --applied 0_baseline`，再以 `migrate deploy` 套用後續 migration。這個指令只登記 baseline。此前的 migration 原檔可從 Git 歷史找回。
+
+修改 `prisma/schema.prisma` 後，在獨立開發環境建立並檢查 migration。開發資料庫與 shadow database 需具備 Supabase 的 `anon` 角色。seed 會先清空八張內容表，只適用於專用測試庫。
 
 ```bash
 pnpm prisma migrate dev --name <change_name>
