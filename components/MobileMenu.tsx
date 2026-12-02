@@ -89,7 +89,7 @@ export default function MobileMenu({ profile }: { profile: Profile[] }) {
 
   return (
     <>
-      <header className="sticky top-0 flex w-full items-center gap-3 py-4 pl-6 shadow-lg backdrop-blur-sm lg:hidden">
+      <header className="sticky top-0 flex w-full items-center gap-3 py-4 pl-6 shadow-lg lg:hidden">
         <div className="absolute right-0 top-1/2 z-100 -translate-y-1/2 pr-4">
           <button type="button" aria-label="開啟選單" aria-haspopup="dialog" aria-expanded={open} aria-controls="mobile-navigation" onClick={openMenu} className="inline-flex items-center justify-center rounded-inner border border-white/40 bg-white/10 p-2 text-white transition-all hover:bg-white/20 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
             {open ? <IconX aria-hidden="true" /> : <IconMenu2 aria-hidden="true" />}

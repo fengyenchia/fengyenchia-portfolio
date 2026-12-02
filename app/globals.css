@@ -20,8 +20,9 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-archivo), var(--font-noto-sans-tc), system-ui, sans-serif;
+  --font-serif: var(--font-times-new-roman), "Times New Roman", Times, "Liberation Serif", var(--font-noto-sans-tc), serif;
   --font-mono: var(--font-geist-mono), var(--font-noto-sans-tc), ui-monospace, monospace;
+
   --color-secondary: var(--portfolio-secondary);
   --color-primary: var(--portfolio-primary);
   --color-accent: var(--portfolio-accent);
@@ -39,7 +40,6 @@ body {
 
 body {
   background: transparent;
-  font-stretch: semi-expanded;
 }
 
 .site-backdrop {

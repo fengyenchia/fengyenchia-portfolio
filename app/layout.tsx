@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Archivo, Geist_Mono, Noto_Sans_TC } from "next/font/google";
+import { Geist_Mono, Noto_Sans_TC } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 import Menu from "../components/Menu"
@@ -10,11 +11,16 @@ import { db } from "@/lib/db";
 import { getPageMetadata } from "@/lib/seo";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+const timesNewRoman = localFont({
+  src: [
+    { path: "./fonts/TimesNewRomanMTStd.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/TimesNewRomanMTStd-Bold.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/TimesNewRomanMTStd-BoldIt.woff2", weight: "700", style: "italic" },
+  ],
+  variable: "--font-times-new-roman",
   display: "swap",
+  preload: false,
+  adjustFontFallback: false,
 });
 
 const notoSansTC = Noto_Sans_TC({
@@ -65,9 +71,9 @@ export default async function RootLayout({
   return (
     <html
       lang="zh-Hant"
-      className={`${archivo.variable} ${notoSansTC.variable} ${geistMono.variable} site-backdrop min-h-dvh lg:overflow-hidden antialiased bg-center bg-cover bg-no-repeat`}
+      className={`${timesNewRoman.variable} ${notoSansTC.variable} ${geistMono.variable} site-backdrop min-h-dvh lg:overflow-hidden antialiased bg-center bg-cover bg-no-repeat`}
     >
-      <body className="flex min-h-dvh flex-col overflow-x-hidden font-sans lg:overflow-hidden">
+      <body className="flex min-h-dvh flex-col overflow-x-hidden font-serif lg:overflow-hidden">
         {/* view transitions 動畫 */}
           <div className="flex flex-1 min-h-0 flex-col lg:flex-row">
           
