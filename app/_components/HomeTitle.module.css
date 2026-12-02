@@ -1,0 +1,47 @@
+.refracted {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+}
+
+.echo {
+  --echo-color: var(--color-selection);
+  --echo-offset: 7px, 4px;
+  --echo-delay: 0ms;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.echo::before {
+  content: attr(data-text);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--echo-color);
+}
+
+.echo + .echo {
+  --echo-color: var(--portfolio-accent);
+  --echo-offset: 13px, 8px;
+  --echo-delay: 50ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .echo {
+    animation: refraction 350ms var(--echo-delay) cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+}
+
+@keyframes refraction {
+  from {
+    transform: translate(var(--echo-offset));
+    opacity: 0.8;
+  }
+
+  to {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import TextType from "@/app/_components/TextType";
-import TrueFocus from "@/app/_components/TrueFocus";
+import styles from "./_components/HomeTitle.module.css";
 
 interface Profile {
   id: string;
@@ -11,19 +11,19 @@ interface Profile {
   motto: string;
 }
 
+const surname = "Feng";
+
 export default function HomeClient({ profile }: { profile: Profile[] }) {
   return (
     <div className="flex flex-col justify-center items-center gap-8 md:gap-12 w-full h-full text-center text-gray-500">
-        <div className="font-bold text-4xl">
-            <TrueFocus
-            sentence="Yen-Chia, Feng"
-            manualMode={false}
-            blurAmount={8}
-            borderColor="var(--color-selection)"
-            animationDuration={1.0}
-            pauseBetweenAnimations={1.5}
-            />
-        </div>
+        <h1 className="text-4xl font-black leading-tight md:text-5xl">
+            Yen-Chia,{" "}
+            <span className={styles.refracted}>
+                <span className={styles.echo} aria-hidden="true" data-text={surname} />
+                <span className={styles.echo} aria-hidden="true" data-text={surname} />
+                {surname}
+            </span>
+        </h1>
         <div className="pb-2 md:text-lg">
             <TextType 
                 text={[profile[0].motto]}
