@@ -1,32 +1,32 @@
 {
   "home": {
     "title": "Yen-Chia's Portfolio",
-    "description": "我是馮妍嘉（Feng Yen-Chia）。我喜歡把設計和程式放在一起玩，這裡有我做的網站、互動作品、視覺設計、展覽和 3D 創作。",
+    "description": "馮妍嘉（Feng Yen-Chia）的個人作品集，收錄設計、程式、展覽與 3D 創作。",
     "shareTitle": "馮妍嘉（Feng Yen-Chia）的作品集"
   },
   "about": {
     "title": "About",
-    "description": "這頁寫了我的學經歷和常用的工具，也聊聊我怎麼用程式做設計和互動作品。",
+    "description": "馮妍嘉的學經歷，以及設計、數位內容與程式開發相關技能。",
     "shareTitle": "關於馮妍嘉｜學經歷與技能"
   },
   "designProjects": {
     "title": "Design Projects",
-    "description": "我把角色設計、插圖和海報放在這裡，也收了用 Figma 做的原型和參與設計的 AR 遊戲。",
+    "description": "視覺與互動設計作品總覽，涵蓋插畫、平面設計與介面原型。",
     "shareTitle": "馮妍嘉的設計作品｜視覺與互動設計"
   },
   "programmingProjects": {
     "title": "Programming Projects",
-    "description": "我用 p5.js 做了生成藝術，也寫了一個管理 p5.js 專案的工具。這頁還有我做過的網站和參與開發的互動遊戲。",
+    "description": "程式專案總覽，涵蓋網頁開發、互動遊戲、生成藝術與程式工具。",
     "shareTitle": "馮妍嘉的程式作品｜網頁開發、遊戲與生成藝術"
   },
   "exhibitionWorks": {
     "title": "Exhibition Works",
-    "description": "除了《Undefined 一切尚在編譯中》的展覽主視覺，這裡也放了 Through the Window、Endless 和 Flowing。",
+    "description": "展覽作品總覽，收錄展覽主視覺、動態影像與平面創作。",
     "shareTitle": "馮妍嘉的展覽作品｜主視覺與動態影像"
   },
   "threeDWorks": {
     "title": "3D Works",
-    "description": "這頁有我做的標誌動畫和程序化倒數時鐘，也放了 3D 列印模型的照片。",
+    "description": "3D 創作總覽，收錄動畫與 3D 列印模型。",
     "shareTitle": "馮妍嘉的 3D 作品｜動畫與列印模型"
   }
 }
