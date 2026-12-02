@@ -12,6 +12,7 @@ export default function TechText({ text }: { text: string }) {
           fontWeight={900}
           reveal="letter"
           sweep
+          speed={0.6}
           draggable={false}
           clickKick={false}
         />
