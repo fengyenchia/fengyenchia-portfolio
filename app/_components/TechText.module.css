@@ -1,31 +1,30 @@
 .title {
   position: relative;
-  display: inline-block;
-  max-inline-size: 100%;
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, 32rem);
+  text-align: center;
 }
 
-.word {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.baseline {
-  display: inline-block;
-  width: 0;
-  height: 0;
-  vertical-align: baseline;
-}
-
-.canvas {
+.visual {
   position: absolute;
-  inset: -0.35em;
-  width: calc(100% + 0.7em);
-  height: calc(100% + 0.7em);
+  inset: -1.25rem 0;
+  color: var(--portfolio-secondary);
   pointer-events: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .title:has([data-tech-text-ready]) h1 {
+    color: transparent;
+  }
+
+  .visual:has([data-tech-text-ready]) {
+    pointer-events: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .canvas {
+  .visual {
     display: none;
   }
 }
