@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Inconsolata, Noto_Sans_TC } from "next/font/google";
+import { Archivo, Geist_Mono, Noto_Sans_TC } from "next/font/google";
 import "./globals.css";
 
 import Menu from "../components/Menu"
@@ -24,9 +24,8 @@ const notoSansTC = Noto_Sans_TC({
   adjustFontFallback: false,
 });
 
-const inconsolata = Inconsolata({
-  axes: ["wdth"],
-  variable: "--font-inconsolata",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   display: "swap",
   preload: false,
   adjustFontFallback: false,
@@ -66,7 +65,7 @@ export default async function RootLayout({
   return (
     <html
       lang="zh-Hant"
-      className={`${archivo.variable} ${notoSansTC.variable} ${inconsolata.variable} min-h-dvh lg:overflow-hidden antialiased bg-[url('/bg-3.webp')] lg:bg-[url('/bg-2.webp')] bg-center bg-cover bg-no-repeat`}
+      className={`${archivo.variable} ${notoSansTC.variable} ${geistMono.variable} min-h-dvh lg:overflow-hidden antialiased bg-[url('/bg-3.webp')] lg:bg-[url('/bg-2.webp')] bg-center bg-cover bg-no-repeat`}
     >
       <body className="flex min-h-dvh flex-col overflow-x-hidden font-sans lg:overflow-hidden">
         {/* view transitions 動畫 */}

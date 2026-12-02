@@ -52,7 +52,7 @@ export default function Menu({ profile }: { profile: Profile[] }) {
           <a href="https://github.com/fengyenchia" target="_blank" rel="noreferrer noopener" aria-label="GitHub" onClick={() => sendGAEvent("event", "social_click", { platform: "github", menu_type: "desktop_sidebar" })} className="inline-flex h-10 w-10 items-center justify-center transition hover:scale-110 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><IconBrandGithub size={24} stroke={1.8} /></a>
         </div>
 
-        <nav aria-label="主要導覽" className="flex flex-col gap-2 pt-2 text-center font-medium text-white">
+        <nav aria-label="主要導覽" className="nav-label flex flex-col gap-2 pt-2 text-center font-mono text-white">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (

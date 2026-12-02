@@ -126,7 +126,7 @@ export default function MobileMenu({ profile }: { profile: Profile[] }) {
             <button type="button" aria-label="關閉選單" onClick={closeMenu} className="absolute right-0 top-4 z-10 mr-4 inline-flex items-center justify-center rounded-inner border border-white/40 bg-white/10 p-2 text-white transition hover:bg-white/20 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><IconX aria-hidden="true" /></button>
             <div className="custom-scrollbar absolute flex h-full w-full flex-col overflow-y-auto px-4 pb-4 pt-24">
               <div className="flex min-h-full flex-col">
-                <nav aria-label="主要導覽" className="flex flex-col gap-4 text-center font-medium text-white">
+                <nav aria-label="主要導覽" className="nav-label flex flex-col gap-4 text-center font-mono text-white">
                   {navItems.map((item) => {
                     const isActive = pathname === item.href;
                     return (
