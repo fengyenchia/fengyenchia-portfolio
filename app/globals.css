@@ -188,11 +188,6 @@ body {
     line-height: 1rem;
   }
 
-  .exhibition-marquee {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-  }
-
   @media (min-width: 48rem) {
     .hero-title {
       font-size: 3.75rem;
@@ -229,11 +224,6 @@ body {
     .exhibition-summary {
       font-size: 0.875rem;
       line-height: 1.25rem;
-    }
-
-    .exhibition-marquee {
-      font-size: 1.25rem;
-      line-height: 1.75rem;
     }
   }
 }

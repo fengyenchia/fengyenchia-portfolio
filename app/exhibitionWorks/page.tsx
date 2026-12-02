@@ -2,7 +2,6 @@
 
 import Image from "next/image"
 import { useState } from "react";
-import ScrollVelocity from '@/app/exhibitionWorks/_components/ScrollVelocity';
 import FadeIn from "@/components/fadeIn";
 import { THREE_COLUMN_MOBILE_IMAGE_SIZES } from "@/lib/image-sizes";
 import ExhibitionVideo from "./_components/ExhibitionVideo";
@@ -139,17 +138,6 @@ export default function Exibition_Works() {
 
             </div>
           ))}
-          
-          {/* Scroll Text */}
-          <div className="overflow-hidden pt-4">
-            <ScrollVelocity
-              texts={['Built with', 'p5.js']}
-              velocity={50}
-              numCopies={50}
-              className="exhibition-marquee text-white/40"
-            />
-          </div>
-
         </div>
       </div>
     </div>
