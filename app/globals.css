@@ -37,6 +37,19 @@ body {
   font-stretch: semi-expanded;
 }
 
+.site-backdrop {
+  --site-backdrop-wash: color-mix(in srgb, var(--color-white) 20%, transparent);
+  background-image:
+    linear-gradient(to bottom, transparent 4.5rem, var(--site-backdrop-wash) 11rem),
+    url("/bg-3-gaussian.webp");
+
+  @variant lg {
+    background-image:
+      linear-gradient(to right, transparent 24rem, var(--site-backdrop-wash) 66%),
+      url("/bg-2-gaussian.webp");
+  }
+}
+
 @layer base {
   code,
   kbd,
