@@ -56,7 +56,7 @@ export default function Menu({ profile }: { profile: Profile[] }) {
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (
-              <Link key={item.href} href={item.href} transitionTypes={["page-navigation"]} aria-current={isActive ? "page" : undefined} onClick={() => sendGAEvent("event", "menu_click", { item_name: item.itemName, menu_type: "desktop_sidebar" })} className={`w-full rounded-inner border px-4 py-3 text-shadow-md text-shadow-secondary/20 transition duration-300 ${isActive ? "border-white/70 bg-white/30 shadow-xs shadow-red-100" : "border-white/50 bg-red-50/10 hover:bg-white/20"}`}>
+              <Link key={item.href} href={item.href} transitionTypes={["page-navigation"]} aria-current={isActive ? "page" : undefined} onClick={() => sendGAEvent("event", "menu_click", { item_name: item.itemName, menu_type: "desktop_sidebar" })} className={`w-full rounded-inner border px-4 py-3 text-shadow-md text-shadow-secondary/20 transition duration-300 ${isActive ? "border-white/70 bg-white/30 shadow-xs shadow-red-100" : "border-white/50 bg-blush-surface/10 hover:bg-white/20"}`}>
                 {item.label}
               </Link>
             );

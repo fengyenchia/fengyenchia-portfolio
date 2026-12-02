@@ -1,13 +1,16 @@
 @import "tailwindcss";
 
 :root {
+  --portfolio-primary: #6A7282;
+  --portfolio-secondary: #5E6674;
+  --portfolio-accent: #9396A1;
+}
+
+@theme static {
   --color-white: #ffffff;
   --color-ink: #0b0b0b;
   --color-selection: #ffe2e2;
   --color-glow: rgba(0, 255, 0, 0.6);
-  --portfolio-primary: #6A7282;
-  --portfolio-secondary: #5E6674;
-  --portfolio-accent: #9396A1;
 }
 
 @theme {
@@ -22,6 +25,8 @@
   --color-secondary: var(--portfolio-secondary);
   --color-primary: var(--portfolio-primary);
   --color-accent: var(--portfolio-accent);
+  --color-blush-surface: var(--color-red-50);
+  --color-blush-shadow: var(--color-red-200);
   --color-surface-panel: color-mix(in oklab, var(--color-white) 10%, transparent);
   --color-surface-card: color-mix(in oklab, var(--color-white) 18%, transparent);
   --color-surface-tag: color-mix(in oklab, var(--color-white) 32%, transparent);
@@ -74,7 +79,7 @@ body {
 
   .hero-title {
     font-size: 2.25rem;
-    font-weight: 600;
+    font-weight: var(--hero-title-weight);
     line-height: 1.25;
   }
 
@@ -190,7 +195,7 @@ body {
 
   @media (min-width: 48rem) {
     .hero-title {
-      font-size: 3.75rem;
+      font-size: var(--hero-title-desktop-size);
     }
 
     .hero-motto {

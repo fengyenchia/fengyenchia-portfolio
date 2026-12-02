@@ -94,7 +94,7 @@ export default function Video({ videoUrl, year, title, aspect = "aspect-video", 
       <FadeIn>
         <div className="flex w-full flex-col gap-3 md:flex-row">
           <div className="content-end md:w-[40%]"><p className="detail-text text-primary">{year}</p><p className="subtitle">{title}</p></div>
-          <button type="button" aria-label={`開啟 ${title} 影片`} aria-haspopup="dialog" onClick={openVideo} className={`group relative w-full overflow-hidden rounded-inner text-left shadow-md shadow-red-200/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary ${aspect}`}>
+          <button type="button" aria-label={`開啟 ${title} 影片`} aria-haspopup="dialog" onClick={openVideo} className={`group relative w-full overflow-hidden rounded-inner text-left shadow-md shadow-blush-shadow/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary ${aspect}`}>
             <Image
               src={poster}
               alt=""

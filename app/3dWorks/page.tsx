@@ -46,7 +46,7 @@ export default async function Three_D_Works() {
         <FadeIn>
           <div className="flex flex-row gap-3 w-full">
             {printingImages.map((imgSrc, idx) => (
-              <div key={idx} className="relative aspect-3/4 w-1/3 overflow-hidden rounded-inner shadow-md shadow-red-200/50">
+              <div key={idx} className="relative aspect-3/4 w-1/3 overflow-hidden rounded-inner shadow-md shadow-blush-shadow/50">
                 <Image 
                   src={imgSrc} 
                   alt={`3D 列印模型 ${idx + 1}`} 

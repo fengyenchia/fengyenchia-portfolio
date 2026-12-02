@@ -60,7 +60,7 @@ export default async function DesignProject() {
             <h2 className="section-title mb-3">插圖</h2>
           </FadeIn>
           <FadeIn>
-            <div className="relative aspect-2/1 w-full overflow-hidden rounded-inner shadow-md shadow-red-200/50">
+            <div className="relative aspect-2/1 w-full overflow-hidden rounded-inner shadow-md shadow-blush-shadow/50">
               <Image
                 src="/design/banner.webp"
                 alt="插圖作品橫幅"

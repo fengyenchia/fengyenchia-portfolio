@@ -15,7 +15,7 @@ const name = "Yen-Chia, Feng";
 
 export default function HomeClient({ profile }: { profile: Profile[] }) {
   return (
-    <div className="flex flex-col justify-center items-center gap-8 md:gap-12 w-full h-full text-center text-gray-500">
+    <div className="flex flex-col justify-center items-center gap-8 md:gap-12 w-full h-full text-center text-primary">
         <TechText text={name} />
         <div className="hero-motto pb-2">
             <TextType 

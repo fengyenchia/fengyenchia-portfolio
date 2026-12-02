@@ -62,7 +62,7 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
             </FadeIn>
             <hr className="border-primary/20" />
             <FadeIn>
-              <div className="about-intro bg-red-50/30 rounded-inner py-2 px-4 text-primary">
+              <div className="about-intro bg-blush-surface/30 rounded-inner py-2 px-4 text-primary">
                 <p className="whitespace-pre-line">{aboutContent[0].description}</p>
               </div>
             </FadeIn>
@@ -151,7 +151,7 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
     
     
     
-            <div className="bg-red-50/30 rounded-inner p-4 w-full">
+            <div className="bg-blush-surface/30 rounded-inner p-4 w-full">
               <h2 className="subtitle pb-3">Skill</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
                 {/* skill */}
