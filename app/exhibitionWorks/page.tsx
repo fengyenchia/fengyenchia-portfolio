@@ -1,19 +1,21 @@
 "use client";
 
 import Image from "next/image"
+import { useState } from "react";
 import ScrollVelocity from '@/app/exhibitionWorks/_components/ScrollVelocity';
 import HomeButton from "@/components/homeButton";
 import FadeIn from "@/components/fadeIn";
+import ExhibitionVideo from "./_components/ExhibitionVideo";
 
 // 1. 定義單個作品項目的型別架構
-interface WorkItem {
-  type: 'video' | 'image';
+type WorkItem = {
   src: string;
   alt: string;
   aspect: string;
-  scale?: string;  // 針對圖片的細部縮放微調
-  preload?: string;
-}
+} & (
+  | { type: 'image'; scale?: string }
+  | { type: 'video'; poster: string }
+);
 
 // 2. 定義大區塊的型別架構
 interface SectionData {
@@ -30,7 +32,7 @@ const EXHIBITION_SECTIONS: SectionData[] = [
     subtitle: "展覽主視覺",
     gridClass: null,
     items: [
-      { type: 'video', src: '/exhibition/nccu.mp4', alt: '區塊鏈應用 展覽主視覺', aspect: 'aspect-video md:aspect-3/1', preload: 'none' }
+      { type: 'video', src: '/exhibition/nccu.mp4', alt: '區塊鏈應用 展覽主視覺', aspect: 'aspect-video md:aspect-3/1', poster: '/exhibition/posters/nccu.webp' }
     ]
   },
   {
@@ -38,11 +40,11 @@ const EXHIBITION_SECTIONS: SectionData[] = [
     subtitle: "Through this window, I can see...",
     gridClass: "grid grid-cols-3 md:grid-cols-5 gap-3",
     items: [
-      { type: 'video', src: '/exhibition/1.mp4', alt: 'Through the Window', aspect: 'aspect-3/4' },
-      { type: 'video', src: '/exhibition/2.mp4', alt: 'Through the Window', aspect: 'aspect-3/4' },
-      { type: 'video', src: '/exhibition/3.mp4', alt: 'Through the Window', aspect: 'aspect-3/4' },
-      { type: 'video', src: '/exhibition/4.mp4', alt: 'Through the Window', aspect: 'aspect-3/4' },
-      { type: 'video', src: '/exhibition/5.mp4', alt: 'Through the Window', aspect: 'aspect-3/4' },
+      { type: 'video', src: '/exhibition/1.mp4', alt: 'Through the Window', aspect: 'aspect-3/4', poster: '/exhibition/posters/1.webp' },
+      { type: 'video', src: '/exhibition/2.mp4', alt: 'Through the Window', aspect: 'aspect-3/4', poster: '/exhibition/posters/2.webp' },
+      { type: 'video', src: '/exhibition/3.mp4', alt: 'Through the Window', aspect: 'aspect-3/4', poster: '/exhibition/posters/3.webp' },
+      { type: 'video', src: '/exhibition/4.mp4', alt: 'Through the Window', aspect: 'aspect-3/4', poster: '/exhibition/posters/4.webp' },
+      { type: 'video', src: '/exhibition/5.mp4', alt: 'Through the Window', aspect: 'aspect-3/4', poster: '/exhibition/posters/5.webp' },
     ]
   },
   {
@@ -68,6 +70,8 @@ const EXHIBITION_SECTIONS: SectionData[] = [
 ];
 
 export default function Exibition_Works() {
+  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+
   return (
     <div className="custom-scrollbar w-full h-full p-4 md:p-8 lg:rounded-xl bg-white/10 overflow-y-auto overflow-x-hidden flex flex-col gap-10">
       
@@ -102,17 +106,13 @@ export default function Exibition_Works() {
                       className={`group relative ${item.aspect} w-full overflow-hidden rounded-inner`}
                     >
                       {item.type === 'video' ? (
-                        <video 
-                          src={item.src} 
+                        <ExhibitionVideo
+                          src={item.src}
+                          poster={item.poster}
                           title={item.alt}
-                          aria-label={item.alt}
-                          controls={item.preload === 'none'} 
-                          preload={item.preload || 'auto'} 
-                          className="absolute inset-0 w-full h-full object-cover scale-101" 
-                          autoPlay 
-                          loop 
-                          muted 
-                          playsInline 
+                          label={section.items.length > 1 ? `${item.alt} ${itemIdx + 1}` : item.alt}
+                          isActive={activeVideo === item.src}
+                          onActivate={() => setActiveVideo(item.src)}
                         />
                       ) : (
                         <Image 
@@ -126,11 +126,13 @@ export default function Exibition_Works() {
                       )}
                       
                       {/* Hover 遮罩 */}
-                      <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-gray-900 opacity-0 group-hover:opacity-80 transition-all duration-500 pointer-events-none">
-                        <p className="absolute inset-0 z-1 flex items-end justify-center pb-3 text-white text-xs opacity-0 group-hover:opacity-100 transition-all duration-500">
-                          {item.alt}
-                        </p>
-                      </div>
+                      {item.type === 'image' && (
+                        <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-gray-900 opacity-0 group-hover:opacity-80 transition-all duration-500 pointer-events-none">
+                          <p className="absolute inset-0 z-1 flex items-end justify-center pb-3 text-white text-xs opacity-0 group-hover:opacity-100 transition-all duration-500">
+                            {item.alt}
+                          </p>
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>

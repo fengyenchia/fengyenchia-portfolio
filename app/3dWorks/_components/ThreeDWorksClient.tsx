@@ -9,7 +9,6 @@ interface ThreeDWorks {
   videoUrl: string;
   aspect?: string | null;
   scaleClass?: string | null;
-  enlargeScale?: string | null;
 }
 
 export default function ThreeDWorksClient({ threeDWorks }: { threeDWorks: ThreeDWorks [] }) {
@@ -23,7 +22,6 @@ export default function ThreeDWorksClient({ threeDWorks }: { threeDWorks: ThreeD
             videoUrl={item.videoUrl} 
             aspect={item.aspect || undefined}
             scaleClass={item.scaleClass || undefined}
-            enlargeScale={item.enlargeScale || undefined}
             />
         ))}
     </div>
