@@ -9,7 +9,7 @@ export default function MobileFooter() {
         href="https://www.instagram.com/yenchia._.0504/"
         target="_blank"
         rel="noreferrer noopener"
-        className="inline-flex h-10 w-10 items-center justify-center text-white/90 transition hover:text-red-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="inline-flex h-10 w-10 items-center justify-center transition hover:text-ink hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
         onClick={() =>
           sendGAEvent("event", "social_click", {
             platform: "instagram",
@@ -22,7 +22,7 @@ export default function MobileFooter() {
       </a>
       <a
         href="mailto:yanjia20050504@gmail.com"
-        className="inline-flex h-10 w-10 items-center justify-center text-white/90 transition hover:text-red-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="inline-flex h-10 w-10 items-center justify-center transition hover:text-ink hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
         onClick={() =>
           sendGAEvent("event", "social_click", {
             platform: "email",
@@ -37,7 +37,7 @@ export default function MobileFooter() {
         href="https://www.linkedin.com/in/fengyenchia/"
         target="_blank"
         rel="noreferrer noopener"
-        className="inline-flex h-10 w-10 items-center justify-center text-white/90 transition hover:text-red-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="inline-flex h-10 w-10 items-center justify-center transition hover:text-ink hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
         onClick={() =>
           sendGAEvent("event", "social_click", {
             platform: "linkedIn",
@@ -52,7 +52,7 @@ export default function MobileFooter() {
         href="https://github.com/fengyenchia"
         target="_blank"
         rel="noreferrer noopener"
-        className="inline-flex h-10 w-10 items-center justify-center text-white/90 transition hover:text-red-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="inline-flex h-10 w-10 items-center justify-center transition hover:text-ink hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
         onClick={() =>
           sendGAEvent("event", "social_click", {
             platform: "gitHub",

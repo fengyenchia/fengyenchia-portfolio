@@ -120,13 +120,13 @@ export default function MobileMenu({ profile }: { profile: Profile[] }) {
           const bounds = event.currentTarget.getBoundingClientRect();
           if (event.clientX < bounds.left || event.clientX > bounds.right) closeMenu();
         }}
-        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[320px] max-w-[80vw] overflow-clip border-0 bg-white/10 p-0 shadow-2xl backdrop-blur-2xl backdrop:bg-black/5 backdrop:backdrop-blur-sm"
+        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[320px] max-w-[80vw] overflow-clip border-0 bg-blush-surface/70 p-0 text-gray-700 shadow-2xl backdrop:backdrop-blur-xs"
       >
           <div className="relative h-full w-full">
-            <button type="button" aria-label="關閉選單" onClick={closeMenu} className="absolute right-0 top-4 z-10 mr-4 inline-flex items-center justify-center rounded-inner border border-white/40 bg-white/10 p-2 text-white transition hover:bg-white/20 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><IconX aria-hidden="true" /></button>
+            <button type="button" aria-label="關閉選單" onClick={closeMenu} className="absolute right-0 top-4 z-10 mr-4 inline-flex items-center justify-center rounded-inner border border-secondary/20 bg-white/25 p-2 transition hover:bg-white/60 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"><IconX aria-hidden="true" /></button>
             <div className="custom-scrollbar absolute flex h-full w-full flex-col overflow-y-auto px-4 pb-4 pt-24">
               <div className="flex min-h-full flex-col">
-                <nav aria-label="主要導覽" className="nav-label flex flex-col gap-4 text-center font-mono text-white">
+                <nav aria-label="主要導覽" className="nav-label flex flex-col gap-4 text-center font-mono">
                   {navItems.map((item) => {
                     const isActive = pathname === item.href;
                     return (
@@ -137,7 +137,7 @@ export default function MobileMenu({ profile }: { profile: Profile[] }) {
                         aria-current={isActive ? "page" : undefined}
                         onNavigate={closeMenu}
                         onClick={() => sendGAEvent("event", "menu_click", { item_name: item.itemName, menu_type: "mobile_burger" })}
-                        className={`w-full rounded-inner border py-2 text-shadow-md text-shadow-secondary/20 transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${isActive ? "border-white/70 bg-white/35 shadow-xs shadow-red-100" : "border-white/50 bg-red-50/30 hover:bg-white/20"}`}
+                        className={`w-full rounded-inner border py-2 transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${isActive ? "border-secondary/40 bg-white/70" : "border-secondary/20 bg-white/25 hover:bg-white/60"}`}
                       >
                         {item.label}
                       </Link>
