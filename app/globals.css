@@ -48,24 +48,96 @@ body {
 ::selection {
   background: var(--color-selection);
 }
-.title {
-  display: inline-block;
-  font-weight: bold;
-  font-size: 1.25rem;      /* text-xl (20px) */
-  color: var(--portfolio-secondary);
-}
-
-
-@media (min-width: 1024px) {
-  .title {
-    font-size: 1.5rem;     /* text-2xl (24px) */
+/* Shared typography roles. Use Tailwind's type scale for the underlying sizes. */
+@layer components {
+  .hero-title {
+    @apply text-4xl font-black leading-tight md:text-5xl;
   }
-}
 
-.subtitle {
-  font-weight: bold;
-  font-size: 1.125rem;        /* text-lg (18px) */
-  color: var(--portfolio-secondary);
+  .hero-motto {
+    @apply md:text-lg;
+  }
+
+  .title {
+    @apply inline-block font-bold text-secondary;
+    font-size: var(--text-xl);
+
+    @media (min-width: 1024px) {
+      font-size: var(--text-2xl);
+    }
+  }
+
+  .subtitle,
+  .section-title {
+    @apply font-bold text-secondary;
+    font-size: var(--text-lg);
+  }
+
+  .section-title {
+    line-height: var(--text-lg--line-height);
+  }
+
+  .profile-description {
+    @apply text-sm;
+  }
+
+  .project-description,
+  .about-intro {
+    @apply text-sm leading-relaxed;
+  }
+
+  .about-intro {
+    @apply lg:text-base;
+  }
+
+  .detail-text {
+    @apply text-sm;
+  }
+
+  .about-detail {
+    @apply text-xs md:text-sm;
+  }
+
+  .about-specialties {
+    @apply text-sm font-bold lg:text-lg;
+  }
+
+  .skill-heading {
+    @apply text-sm font-bold tracking-wide;
+  }
+
+  .skill-tag {
+    @apply font-mono text-sm leading-none;
+  }
+
+  .project-tag {
+    @apply rounded-full bg-surface-tag px-3 py-1.5 font-mono text-xs font-medium tracking-wide text-secondary;
+  }
+
+  .project-action {
+    @apply text-sm font-semibold tracking-wide;
+  }
+
+  .exhibition-title {
+    @apply tracking-wide;
+    line-height: var(--text-xl--line-height);
+  }
+
+  .exhibition-heading {
+    @apply font-bold lg:text-lg;
+  }
+
+  .exhibition-summary {
+    @apply text-xs lg:text-sm;
+  }
+
+  .media-caption {
+    @apply text-xs;
+  }
+
+  .exhibition-marquee {
+    @apply text-sm lg:text-xl;
+  }
 }
 
 .custom-scrollbar::-webkit-scrollbar {

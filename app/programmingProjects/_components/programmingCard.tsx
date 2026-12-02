@@ -22,12 +22,12 @@ export default function ProgrammingCard({ imgSrc, title, year, description, webs
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-2">
           <h2 className="subtitle">{title}</h2>
-          <p className="rounded-full bg-surface-tag px-3 py-1.5 text-xs font-medium tracking-wide text-secondary">{year}</p>
+          <p className="project-tag">{year}</p>
         </div>
-        <p className="text-sm leading-relaxed text-primary">{description}</p>
+        <p className="project-description text-primary">{description}</p>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <a href={website1_url} target="_blank" rel="noreferrer noopener" className="inline-flex w-full items-center justify-center rounded-inner bg-white/30 px-4 py-3 text-sm font-semibold tracking-wide text-secondary transition-colors hover:bg-white/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">{website1_url_word}</a>
-          <a href={website2_url} target="_blank" rel="noreferrer noopener" className="inline-flex w-full items-center justify-center rounded-inner bg-primary/12 px-4 py-3 text-sm font-semibold tracking-wide text-secondary transition-colors hover:bg-primary/20 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">{website2_url_word}</a>
+          <a href={website1_url} target="_blank" rel="noreferrer noopener" className="project-action inline-flex w-full items-center justify-center rounded-inner bg-white/30 px-4 py-3 text-secondary transition-colors hover:bg-white/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">{website1_url_word}</a>
+          <a href={website2_url} target="_blank" rel="noreferrer noopener" className="project-action inline-flex w-full items-center justify-center rounded-inner bg-primary/12 px-4 py-3 text-secondary transition-colors hover:bg-primary/20 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">{website2_url_word}</a>
         </div>
       </div>
     </article>

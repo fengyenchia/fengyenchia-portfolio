@@ -61,7 +61,7 @@ export default function ExhibitionVideo({
       </span>
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-2 pt-4 pb-3 text-xs text-white opacity-0 transition-opacity group-hover/play:opacity-100 group-focus-visible/play:opacity-100 motion-reduce:transition-none"
+        className="media-caption absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-2 pt-4 pb-3 text-white opacity-0 transition-opacity group-hover/play:opacity-100 group-focus-visible/play:opacity-100 motion-reduce:transition-none"
       >
         {title}
       </span>

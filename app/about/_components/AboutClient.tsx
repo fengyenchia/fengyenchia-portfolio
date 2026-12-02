@@ -62,7 +62,7 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
             </FadeIn>
             <hr className="border-primary/20" />
             <FadeIn>
-              <div className="bg-red-50/30 rounded-inner py-2 px-4 text-primary text-sm lg:text-base leading-relaxed">
+              <div className="about-intro bg-red-50/30 rounded-inner py-2 px-4 text-primary">
                 <p className="whitespace-pre-line">{aboutContent[0].description}</p>
               </div>
             </FadeIn>
@@ -78,17 +78,17 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
                 </FadeIn>
 
                 <FadeIn className="grow w-full">
-                  <div className="text-primary text-sm md:border-s border-primary/50 grow md:ps-4 space-y-2 md:space-y-4 w-full flex flex-col">
+                  <div className="detail-text text-primary md:border-s border-primary/50 grow md:ps-4 space-y-2 md:space-y-4 w-full flex flex-col">
                     {aboutEducation.map((edu) => (
                       <div className="w-full" key={edu.id}>
                         <div className="flex flex-col w-full md:ps-2 py-1 lg:py-2 rounded-inner hover:bg-white/20 hover:translate-x-1 hover:pr-2 transition-all duration-500">
                           <div className="flex justify-between w-full">
                             <p className="font-bold">{edu.school}</p>
-                            <p className="text-xs md:text-sm text-primary/80">
+                            <p className="about-detail text-primary/80">
                               {edu.year}
                             </p>
                           </div>
-                          <p className="text-xs md:text-sm text-primary/90">
+                          <p className="about-detail text-primary/90">
                             {edu.department}
                           </p>
 
@@ -107,19 +107,19 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
                   </div>
                 </FadeIn>
                 <FadeIn>
-                  <div className="text-primary text-sm md:border-s border-primary/50 grow md:ps-4 space-y-4 flex flex-col w-full">
+                  <div className="detail-text text-primary md:border-s border-primary/50 grow md:ps-4 space-y-4 flex flex-col w-full">
                     {aboutExperience.map((exp) => (
                       <div className="group w-full" key={exp.id}>
                         <div className="flex flex-col gap-1 md:ps-2 py-1 lg:py-2 rounded-inner group-hover:bg-white/20 group-hover:translate-x-1 group-hover:pr-2 transition-all duration-500 w-full">
                           
                           <div className="flex justify-between items-baseline w-full gap-4">
                             <p className="font-bold text-left">{exp.role}</p>
-                            <p className="text-end text-xs md:text-sm text-primary/80 shrink-0">
+                            <p className="about-detail text-end text-primary/80 shrink-0">
                               {exp.year}
                             </p>
                           </div>
                           
-                          <p className="text-xs md:text-sm text-primary/90 text-left pr-2 md:pr-4 whitespace-pre-line">
+                          <p className="about-detail text-primary/90 text-left pr-2 md:pr-4 whitespace-pre-line">
                             {exp.description}
                           </p>
                           
@@ -135,7 +135,7 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
             {/* Tag */}
               <div className="border-y border-primary/50">
               <FadeIn>
-              <div className="flex flex-row justify-center items-center gap-8 lg:gap-6 p-4 lg:p-8 w-full text-center font-bold text-sm lg:text-lg opacity-80">
+              <div className="about-specialties flex flex-row justify-center items-center gap-8 lg:gap-6 p-4 lg:p-8 w-full text-center opacity-80">
                 <p className="hidden md:block">互動設計</p>
                 <p className="md:hidden">互動<br />設計</p>
                 <span>x</span>

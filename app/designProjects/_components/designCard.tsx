@@ -19,10 +19,10 @@ export default function DesignCard({ imgSrc, title, description, tag, url }: Des
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-2">
           <h2 className="subtitle">{title}</h2>
-          <p className="rounded-full bg-surface-tag px-3 py-1.5 text-xs font-medium tracking-wide text-secondary">{tag.join(" / ")}</p>
+          <p className="project-tag">{tag.join(" / ")}</p>
         </div>
-        <p className="text-sm leading-relaxed text-primary">{description}</p>
-        <a href={url} target="_blank" rel="noreferrer noopener" className="inline-flex w-full items-center justify-center rounded-inner bg-white/30 px-4 py-3 text-sm font-semibold tracking-wide text-secondary transition-colors hover:bg-white/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">
+        <p className="project-description text-primary">{description}</p>
+        <a href={url} target="_blank" rel="noreferrer noopener" className="project-action inline-flex w-full items-center justify-center rounded-inner bg-white/30 px-4 py-3 text-secondary transition-colors hover:bg-white/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">
           查看專案
         </a>
       </div>

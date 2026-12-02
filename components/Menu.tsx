@@ -43,7 +43,7 @@ export default function Menu({ profile }: { profile: Profile[] }) {
         </div>
 
         <p className="mt-5 text-center font-medium text-white">{person.name}</p>
-        <p className="pb-2 text-center text-white">{person.description}</p>
+        <p className="profile-description pb-2 text-center text-white">{person.description}</p>
 
         <div className="flex w-full justify-evenly py-3 text-white">
           <a href="https://www.instagram.com/yenchia._.0504" target="_blank" rel="noreferrer noopener" aria-label="Instagram" onClick={() => sendGAEvent("event", "social_click", { platform: "instagram", menu_type: "desktop_sidebar" })} className="inline-flex h-10 w-10 items-center justify-center transition hover:scale-110 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><IconBrandInstagram size={24} stroke={1.8} /></a>

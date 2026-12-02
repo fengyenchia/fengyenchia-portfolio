@@ -33,7 +33,7 @@ export default async function DesignProject() {
         {/* 角色 */}
         <div className="w-full h-full">
           <FadeIn>
-            <h2 className="text-secondary text-lg font-bold mb-3">角色</h2>
+            <h2 className="section-title mb-3">角色</h2>
           </FadeIn>
 
           <FadeIn>
@@ -57,7 +57,7 @@ export default async function DesignProject() {
         {/* 插圖 */}
         <div className="w-full h-full mb-4">
           <FadeIn>
-            <h2 className="text-secondary text-lg font-bold mb-3">插圖</h2>
+            <h2 className="section-title mb-3">插圖</h2>
           </FadeIn>
           <FadeIn>
             <div className="relative aspect-2/1 w-full overflow-hidden rounded-inner shadow-md shadow-red-200/50">

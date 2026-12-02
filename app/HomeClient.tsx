@@ -16,7 +16,7 @@ const surname = "Feng";
 export default function HomeClient({ profile }: { profile: Profile[] }) {
   return (
     <div className="flex flex-col justify-center items-center gap-8 md:gap-12 w-full h-full text-center text-gray-500">
-        <h1 className="text-4xl font-black leading-tight md:text-5xl">
+        <h1 className="hero-title">
             Yen-Chia,{" "}
             <span className={styles.refracted}>
                 <span className={styles.echo} aria-hidden="true" data-text={surname} />
@@ -24,7 +24,7 @@ export default function HomeClient({ profile }: { profile: Profile[] }) {
                 {surname}
             </span>
         </h1>
-        <div className="pb-2 md:text-lg">
+        <div className="hero-motto pb-2">
             <TextType 
                 text={[profile[0].motto]}
                 typingSpeed={80}

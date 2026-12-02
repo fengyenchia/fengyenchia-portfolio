@@ -77,7 +77,7 @@ export default function Exibition_Works() {
       <div className="flex flex-col gap-3 lg:gap-6 text-secondary w-full">
         <FadeIn>
           <div className="flex justify-between items-center">
-            <h1 className="title text-xl tracking-wide">Exhibition Works</h1>
+            <h1 className="title exhibition-title">Exhibition Works</h1>
           </div>
         </FadeIn>
         <hr className="border-primary/20" />
@@ -90,8 +90,8 @@ export default function Exibition_Works() {
               {/* 說明文字 */}
               <FadeIn>
                 <div className="flex flex-col lg:flex-row lg:justify-start lg:items-center lg:gap-4 text-primary pb-1">
-                  <h2 className="font-bold lg:text-lg lg:border-r border-primary/80 pr-4">{section.title}</h2>
-                  <p className="text-xs lg:text-sm">{section.subtitle}</p>
+                  <h2 className="exhibition-heading lg:border-r border-primary/80 pr-4">{section.title}</h2>
+                  <p className="exhibition-summary">{section.subtitle}</p>
                 </div>
               </FadeIn>
 
@@ -126,7 +126,7 @@ export default function Exibition_Works() {
                       {/* Hover 遮罩 */}
                       {item.type === 'image' && (
                         <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-gray-900 opacity-0 group-hover:opacity-80 transition-all duration-500 pointer-events-none">
-                          <p className="absolute inset-0 z-1 flex items-end justify-center pb-3 text-white text-xs opacity-0 group-hover:opacity-100 transition-all duration-500">
+                          <p className="media-caption absolute inset-0 z-1 flex items-end justify-center pb-3 text-white opacity-0 group-hover:opacity-100 transition-all duration-500">
                             {item.alt}
                           </p>
                         </div>
@@ -145,7 +145,7 @@ export default function Exibition_Works() {
               texts={['Built with', 'p5.js']}
               velocity={50}
               numCopies={50}
-              className="text-white/40 text-sm lg:text-xl"
+              className="exhibition-marquee text-white/40"
             />
           </div>
 

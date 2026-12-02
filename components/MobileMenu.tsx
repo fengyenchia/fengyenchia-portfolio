@@ -99,7 +99,7 @@ export default function MobileMenu({ profile }: { profile: Profile[] }) {
           <div className="absolute inset-0 flex items-center justify-center transition-opacity duration-700 group-hover:opacity-0"><Image src={person.imgSrc} alt={`${person.name} 的頭像`} priority width={80} height={80} className="object-cover" /></div>
           <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-700 group-hover:opacity-100"><Image src="/avatar4.webp" alt={`${person.name} 的互動頭像`} priority width={80} height={80} className="object-cover" /></div>
         </div>
-        <div className="ml-3 flex flex-col text-white"><p className="font-medium">{person.name}</p><p className="text-sm text-white/80">{person.description}</p></div>
+        <div className="ml-3 flex flex-col text-white"><p className="font-medium">{person.name}</p><p className="profile-description text-white/80">{person.description}</p></div>
       </header>
 
       <dialog
