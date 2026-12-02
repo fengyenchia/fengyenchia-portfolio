@@ -3,7 +3,6 @@
 import Image from "next/image"
 import { useState } from "react";
 import ScrollVelocity from '@/app/exhibitionWorks/_components/ScrollVelocity';
-import HomeButton from "@/components/homeButton";
 import FadeIn from "@/components/fadeIn";
 import ExhibitionVideo from "./_components/ExhibitionVideo";
 
@@ -79,7 +78,6 @@ export default function Exibition_Works() {
         <FadeIn>
           <div className="flex justify-between items-center">
             <div className="title text-xl font-bold tracking-wide">Exhibition Works</div>
-            <HomeButton text="Home" href="/" />
           </div>
         </FadeIn>
         <hr className="border-primary/20" />

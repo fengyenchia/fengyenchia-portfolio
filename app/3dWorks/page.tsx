@@ -5,7 +5,6 @@ import ThreeDWorksClient from "./_components/ThreeDWorksClient";
 
 import Image from "next/image"
 
-import HomeButton from '@/components/homeButton';
 import FadeIn from "@/components/fadeIn";
 
 import type { Metadata } from "next";
@@ -34,7 +33,6 @@ export default async function Three_D_Works() {
         <FadeIn>
           <div className="flex justify-between">
             <div className="title">3D Works</div>
-            <HomeButton text="Home" href="/" />
           </div>
         </FadeIn>
         <hr className="border-primary/20" />

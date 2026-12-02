@@ -3,7 +3,6 @@ export const revalidate = 3600;
 import { db } from "@/lib/db";
 import ProgrammingProjectClient from "./_components/ProgrammingProjectClient";
 
-import HomeButton from "@/components/homeButton";
 import FadeIn from "@/components/fadeIn";
 
 import type { Metadata } from "next";
@@ -50,7 +49,6 @@ export default async function Programming_Project() {
         <FadeIn>
           <div className="flex justify-between">
             <div className="title">Programming Projects</div>
-            <HomeButton text="Home" href="/" />
           </div>
         </FadeIn>
         <hr className="border-primary/20" />

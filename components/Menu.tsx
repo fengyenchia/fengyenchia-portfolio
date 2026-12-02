@@ -16,6 +16,7 @@ interface Profile {
 }
 
 const navItems = [
+  { href: "/", label: "Home", itemName: "home" },
   { href: "/about", label: "About", itemName: "about" },
   { href: "/designProjects", label: "Design Projects", itemName: "designProjects" },
   { href: "/programmingProjects", label: "Programming Projects", itemName: "programmingProjects" },

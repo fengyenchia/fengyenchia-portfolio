@@ -5,7 +5,6 @@ import DesignProjectClient from "./_components/DesignProjectClient";
 
 import Image from "next/image"
 
-import HomeButton from "@/components/homeButton";
 import FadeIn from "@/components/fadeIn";
 
 import type { Metadata } from "next";
@@ -27,7 +26,6 @@ export default async function DesignProject() {
         <FadeIn>
           <div className="flex justify-between">
             <div className="title">Design Projects</div>
-            <HomeButton text="Home" href="/" />
           </div>
         </FadeIn>
         <hr className="border-primary/20" />

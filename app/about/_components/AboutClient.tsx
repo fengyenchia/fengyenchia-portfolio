@@ -28,7 +28,6 @@ interface About_Skill {
 import type { ComponentType } from "react";
 import LogoLoop from '@/app/about/_components/LogoLoop';
 import SkillCard from '@/app/about/_components/skillCard';
-import HomeButton from '@/components/homeButton';
 import FadeIn from "@/components/fadeIn";
 import { IconBrandBlender, IconBrandFacebook, IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconBrandLinktree, IconBrandX, IconCode, IconMail, IconWorld } from "@tabler/icons-react";
 
@@ -59,7 +58,6 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
             <FadeIn>
               <div className="flex justify-between">
                 <div className="title">About</div>
-                <HomeButton text="Home" href="/" />
               </div>
             </FadeIn>
             <hr className="border-primary/20" />
