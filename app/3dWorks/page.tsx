@@ -1,6 +1,7 @@
 export const revalidate = 3600;
 
 import { db } from "@/lib/db";
+import { THREE_COLUMN_MOBILE_IMAGE_SIZES } from "@/lib/image-sizes";
 import { getPageMetadata } from "@/lib/seo";
 import ThreeDWorksClient from "./_components/ThreeDWorksClient";
 
@@ -50,7 +51,7 @@ export default async function Three_D_Works() {
                   src={imgSrc} 
                   alt={`3D 列印模型 ${idx + 1}`} 
                   fill 
-                  sizes="(max-width: 768px) 100vw, 33vw" 
+                  sizes={`(min-width: 64rem) calc(33vw), ${THREE_COLUMN_MOBILE_IMAGE_SIZES}`}
                   loading="lazy" 
                   className="object-cover hover:scale-105 transition-all duration-600" 
                 />

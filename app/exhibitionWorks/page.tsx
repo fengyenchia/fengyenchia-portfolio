@@ -4,6 +4,7 @@ import Image from "next/image"
 import { useState } from "react";
 import ScrollVelocity from '@/app/exhibitionWorks/_components/ScrollVelocity';
 import FadeIn from "@/components/fadeIn";
+import { THREE_COLUMN_MOBILE_IMAGE_SIZES } from "@/lib/image-sizes";
 import ExhibitionVideo from "./_components/ExhibitionVideo";
 
 // 1. 定義單個作品項目的型別架構
@@ -115,7 +116,7 @@ export default function Exibition_Works() {
                       ) : (
                         <Image 
                           src={item.src} 
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" 
+                          sizes={`(min-width: 64rem) and (max-width: 1200px) calc(50vw), (min-width: 64rem) calc(33vw), ${THREE_COLUMN_MOBILE_IMAGE_SIZES}`}
                           alt={item.alt} 
                           fill 
                           loading="lazy" 
