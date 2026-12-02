@@ -10,7 +10,7 @@ import { db } from "@/lib/db";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 const notoSansTC = localFont({
-  src: "../public/fonts/NotoSansTC-VF.ttf",
+  src: "../public/fonts/NotoSansTC-VF.woff2",
   variable: "--font-noto-sans-tc",
   weight: "100 900",
   display: "swap",
