@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Noto_Sans_TC } from "next/font/google";
+import { Archivo, Inconsolata, Noto_Sans_TC } from "next/font/google";
 import "./globals.css";
 
 import Menu from "../components/Menu"
@@ -10,9 +10,10 @@ import { db } from "@/lib/db";
 import { getPageMetadata } from "@/lib/seo";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-inter",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -23,8 +24,9 @@ const notoSansTC = Noto_Sans_TC({
   adjustFontFallback: false,
 });
 
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const inconsolata = Inconsolata({
+  axes: ["wdth"],
+  variable: "--font-inconsolata",
   display: "swap",
   preload: false,
   adjustFontFallback: false,
@@ -64,7 +66,7 @@ export default async function RootLayout({
   return (
     <html
       lang="zh-Hant"
-      className={`${inter.variable} ${notoSansTC.variable} ${jetBrainsMono.variable} min-h-dvh lg:overflow-hidden antialiased bg-[url('/bg-3.webp')] lg:bg-[url('/bg-2.webp')] bg-center bg-cover bg-no-repeat`}
+      className={`${archivo.variable} ${notoSansTC.variable} ${inconsolata.variable} min-h-dvh lg:overflow-hidden antialiased bg-[url('/bg-3.webp')] lg:bg-[url('/bg-2.webp')] bg-center bg-cover bg-no-repeat`}
     >
       <body className="flex min-h-dvh flex-col overflow-x-hidden font-sans lg:overflow-hidden">
         {/* view transitions 動畫 */}

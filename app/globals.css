@@ -17,8 +17,9 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), var(--font-noto-sans-tc), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), var(--font-noto-sans-tc), ui-monospace, monospace;
+  --font-sans: var(--font-archivo), var(--font-noto-sans-tc), system-ui, sans-serif;
+  --font-mono: var(--font-inconsolata), var(--font-noto-sans-tc), ui-monospace, monospace;
+  --font-mono--font-variation-settings: "wdth" 125;
   --color-secondary: var(--portfolio-secondary);
   --color-primary: var(--portfolio-primary);
   --color-accent: var(--portfolio-accent);
@@ -34,6 +35,7 @@ body {
 
 body {
   background: transparent;
+  font-stretch: semi-expanded;
 }
 
 @layer base {
@@ -50,6 +52,14 @@ body {
 }
 /* Shared typography roles. Use Tailwind's type scale for the underlying sizes. */
 @layer components {
+  /* Give Chinese-heavy body copy a little more weight without changing headings. */
+  .hero-motto,
+  .project-description,
+  .about-intro,
+  .about-detail {
+    @apply font-medium;
+  }
+
   .hero-title {
     @apply text-4xl font-black leading-tight md:text-5xl;
   }
