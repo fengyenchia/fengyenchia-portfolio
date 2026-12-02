@@ -1,12 +1,7 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { getPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Exhibition Works",
-  alternates: {
-    canonical: "/exhibitionWorks",
-  },
-};
+export const metadata = getPageMetadata("exhibitionWorks", "/exhibitionWorks");
 
 export default function ExhibitionWorksLayout({
   children,

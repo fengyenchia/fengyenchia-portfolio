@@ -17,7 +17,7 @@ async function main() {
       {
         name: "馮 妍 嘉",
         description: "NCCU AD x DCT",
-        imgSrc: "/avatar.png",
+        imgSrc: "/avatar.webp",
         motto: "對我來說,將設計與程式結合，做出有趣的互動作品,是一件很好玩的事"
       },
     ],

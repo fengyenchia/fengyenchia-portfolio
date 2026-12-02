@@ -30,14 +30,14 @@ export default function Menu({ profile }: { profile: Profile[] }) {
 
   return (
     <aside className="hidden p-8 lg:block">
-      <div className="custom-scrollbar h-full w-xs overflow-y-auto rounded-outer bg-red-50/0 p-8 shadow-lg backdrop-blur-2xl">
+      <div className="custom-scrollbar h-full w-xs overflow-y-auto rounded-outer p-8 shadow-lg backdrop-blur-2xl">
         <div className="flex w-full items-center justify-center">
           <div className="group relative h-20 w-20 overflow-hidden rounded-full border-4 border-x-red-200 border-y-red-100 bg-white shadow-lg shadow-red-200 ring-4 ring-red-100">
             <div className="absolute inset-0 flex items-center justify-center transition-opacity duration-700 group-hover:opacity-0">
               <Image src={person.imgSrc} alt={`${person.name} 的頭像`} priority width={80} height={80} className="object-cover" />
             </div>
             <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-700 group-hover:opacity-100">
-              <Image src="/avatar4.jpg" alt={`${person.name} 的互動頭像`} priority width={80} height={80} className="object-cover" />
+              <Image src="/avatar4.webp" alt={`${person.name} 的互動頭像`} priority width={80} height={80} className="object-cover" />
             </div>
           </div>
         </div>

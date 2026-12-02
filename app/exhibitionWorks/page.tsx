@@ -51,9 +51,9 @@ const EXHIBITION_SECTIONS: SectionData[] = [
     subtitle: "幾何邊界被層層切分，無盡的空間隨之顯現",
     gridClass: "flex gap-3",
     items: [
-      { type: 'image', src: '/exhibition/endless (1).png', alt: 'Endless', aspect: 'aspect-5/4' },
-      { type: 'image', src: '/exhibition/endless (2).png', alt: 'Endless', aspect: 'aspect-5/4' },
-      { type: 'image', src: '/exhibition/endless (3).png', alt: 'Endless', aspect: 'aspect-4/5' },
+      { type: 'image', src: '/exhibition/endless (1).webp', alt: 'Endless', aspect: 'aspect-5/4' },
+      { type: 'image', src: '/exhibition/endless (2).webp', alt: 'Endless', aspect: 'aspect-5/4' },
+      { type: 'image', src: '/exhibition/endless (3).webp', alt: 'Endless', aspect: 'aspect-4/5' },
     ]
   },
   {
@@ -61,9 +61,9 @@ const EXHIBITION_SECTIONS: SectionData[] = [
     subtitle: "This is a painting that resembles an oil painting",
     gridClass: "flex gap-3",
     items: [
-      { type: 'image', src: '/exhibition/flowing (1).png', alt: 'Flowing', aspect: 'aspect-5/3', scale: 'scale-115' },
-      { type: 'image', src: '/exhibition/flowing (3).png', alt: 'Flowing', aspect: 'aspect-5/3', scale: 'scale-120' },
-      { type: 'image', src: '/exhibition/flowing (2).png', alt: 'Flowing', aspect: 'aspect-5/3', scale: 'scale-110' },
+      { type: 'image', src: '/exhibition/flowing (1).webp', alt: 'Flowing', aspect: 'aspect-5/3', scale: 'scale-115' },
+      { type: 'image', src: '/exhibition/flowing (3).webp', alt: 'Flowing', aspect: 'aspect-5/3', scale: 'scale-120' },
+      { type: 'image', src: '/exhibition/flowing (2).webp', alt: 'Flowing', aspect: 'aspect-5/3', scale: 'scale-110' },
     ]
   }
 ];
@@ -72,12 +72,12 @@ export default function Exibition_Works() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
 
   return (
-    <div className="custom-scrollbar w-full h-full p-4 md:p-8 lg:rounded-xl bg-white/10 overflow-y-auto overflow-x-hidden flex flex-col gap-10">
+    <div className="custom-scrollbar w-full h-full p-4 md:p-8 lg:rounded-xl bg-surface-panel overflow-y-auto overflow-x-hidden flex flex-col gap-10">
       
       <div className="flex flex-col gap-3 lg:gap-6 text-secondary w-full">
         <FadeIn>
           <div className="flex justify-between items-center">
-            <div className="title text-xl font-bold tracking-wide">Exhibition Works</div>
+            <h1 className="title text-xl tracking-wide">Exhibition Works</h1>
           </div>
         </FadeIn>
         <hr className="border-primary/20" />
@@ -90,7 +90,7 @@ export default function Exibition_Works() {
               {/* 說明文字 */}
               <FadeIn>
                 <div className="flex flex-col lg:flex-row lg:justify-start lg:items-center lg:gap-4 text-primary pb-1">
-                  <p className="font-bold pb-0! lg:text-lg lg:border-r border-primary/80 pr-4">{section.title}</p>
+                  <h2 className="font-bold lg:text-lg lg:border-r border-primary/80 pr-4">{section.title}</h2>
                   <p className="text-xs lg:text-sm">{section.subtitle}</p>
                 </div>
               </FadeIn>
@@ -145,7 +145,7 @@ export default function Exibition_Works() {
               texts={['Built with', 'p5.js']}
               velocity={50}
               numCopies={50}
-              className="custom-scroll-text text-white/40 text-sm lg:text-xl"
+              className="text-white/40 text-sm lg:text-xl"
             />
           </div>
 

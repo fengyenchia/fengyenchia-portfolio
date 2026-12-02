@@ -1,16 +1,10 @@
 export const revalidate = 3600;
 
 import { db } from "@/lib/db";
+import { getPageMetadata } from "@/lib/seo";
 import AboutClient from "./_components/AboutClient";
 
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "About",
-  alternates: {
-    canonical: "/about",
-  },
-};
+export const metadata = getPageMetadata("about", "/about");
 
 export default async function About() {
   const aboutContent = await db.about_Content.findMany();
@@ -27,7 +21,7 @@ export default async function About() {
   const aboutSkill = await db.about_Skill.findMany();
 
   return (
-    <div className="custom-scrollbar w-full h-full p-4 md:p-8 lg:rounded-xl bg-white/10 overflow-y-auto overflow-x-hidden flex flex-col gap-10">
+    <div className="custom-scrollbar w-full h-full p-4 md:p-8 lg:rounded-xl bg-surface-panel overflow-y-auto overflow-x-hidden flex flex-col gap-10">
 
       <AboutClient aboutContent={aboutContent} aboutEducation={aboutEducation} aboutExperience={aboutExperience} aboutSkill={aboutSkill} />
     </div>

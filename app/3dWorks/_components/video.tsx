@@ -22,7 +22,7 @@ function getVideoPoster(videoUrl: string) {
     ? videoUrl.slice(portfolioStorage.length)
     : videoUrl;
   const videoNumber = path.match(/^\/video\/([1-5])\.mp4(?:[?#]|$)/)?.[1];
-  return videoNumber ? `/3d/posters/${videoNumber}.webp` : "/og-image.png";
+  return videoNumber ? `/3d/posters/${videoNumber}.webp` : "/og-image.webp";
 }
 
 export default function Video({ videoUrl, year, title, aspect = "aspect-video", scaleClass = "scale-90", poster = getVideoPoster(videoUrl) }: VideoCardProps) {
@@ -93,7 +93,7 @@ export default function Video({ videoUrl, year, title, aspect = "aspect-video", 
 
       <FadeIn>
         <div className="flex w-full flex-col gap-3 md:flex-row">
-          <div className="content-end md:w-[40%]"><p className="text-sm text-primary">{year}</p><p className="subtitle pb-0!">{title}</p></div>
+          <div className="content-end md:w-[40%]"><p className="text-sm text-primary">{year}</p><p className="subtitle">{title}</p></div>
           <button type="button" aria-label={`開啟 ${title} 影片`} aria-haspopup="dialog" onClick={openVideo} className={`group relative w-full overflow-hidden rounded-inner text-left shadow-md shadow-red-200/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary ${aspect}`}>
             <Image
               src={poster}

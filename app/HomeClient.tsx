@@ -24,7 +24,7 @@ export default function HomeClient({ profile }: { profile: Profile[] }) {
             pauseBetweenAnimations={1.5}
             />
         </div>
-        <div className="text-center text-gray-500 pb-2 text-md md:text-lg">
+        <div className="pb-2 md:text-lg">
             <TextType 
                 text={[profile[0].motto]}
                 typingSpeed={80}

@@ -63,7 +63,7 @@ prisma/
 ├── schema.prisma                # PostgreSQL schema
 ├── migrations/                  # 結構變更紀錄
 └── seed.ts                      # 開發資料初始化
-public/                          # 圖片、影片、Open Graph 圖片與本地字體
+public/                          # 圖片、影片與 Open Graph 圖片
 ```
 
 ## 資料模型

@@ -1,23 +1,17 @@
 export const revalidate = 3600;
 
 import { db } from "@/lib/db";
+import { getPageMetadata } from "@/lib/seo";
 import ThreeDWorksClient from "./_components/ThreeDWorksClient";
 
 import Image from "next/image"
 
 import FadeIn from "@/components/fadeIn";
 
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "3d Works",
-  alternates: {
-    canonical: "/3dWorks",
-  },
-};
+export const metadata = getPageMetadata("threeDWorks", "/3dWorks");
 
 
-const printingImages = ["/3d/2.jpg", "/3d/3.jpg", "/3d/1.jpg"];
+const printingImages = ["/3d/2.webp", "/3d/3.webp", "/3d/1.webp"];
 
 export default async function Three_D_Works() {
   const videoWorks = await db.threeDWorks.findMany({
@@ -26,13 +20,13 @@ export default async function Three_D_Works() {
     },
   });
   return (
-    <div className="custom-scrollbar w-full h-full p-4 md:p-8 lg:rounded-xl bg-white/10 overflow-y-auto overflow-x-hidden flex flex-col gap-10">
+    <div className="custom-scrollbar w-full h-full p-4 md:p-8 lg:rounded-xl bg-surface-panel overflow-y-auto overflow-x-hidden flex flex-col gap-10">
       
       {/* 標題 */}
       <div className="flex flex-col gap-3 lg:gap-6 text-secondary w-full">
         <FadeIn>
           <div className="flex justify-between">
-            <div className="title">3D Works</div>
+            <h1 className="title">3D Works</h1>
           </div>
         </FadeIn>
         <hr className="border-primary/20" />
@@ -44,7 +38,7 @@ export default async function Three_D_Works() {
         <hr className="border-primary/20" />
         <FadeIn>
           <div className="flex justify-between">
-            <div className="subtitle pb-0!">3D Printing Models</div>
+            <h2 className="subtitle">3D Printing Models</h2>
           </div>
         </FadeIn>
 

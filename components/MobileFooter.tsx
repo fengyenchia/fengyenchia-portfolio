@@ -4,7 +4,7 @@ import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconMail } from
 
 export default function MobileFooter() {
   return (
-    <div className="lg:hidden flex items-center justify-around gap-3 text-[20px] text-white py-4">
+    <div className="lg:hidden flex items-center justify-around gap-3 py-4">
       <a
         href="https://www.instagram.com/yenchia._.0504/"
         target="_blank"

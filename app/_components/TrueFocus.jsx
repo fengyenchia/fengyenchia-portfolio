@@ -62,14 +62,14 @@ const TrueFocus = ({
   };
 
   return (
-    <div className="focus-container" ref={containerRef}>
+    <h1 className="focus-container" ref={containerRef} aria-label={sentence}>
       {words.map((word, index) => {
         const isActive = index === currentIndex;
         return (
           <span
             key={index}
             ref={el => (wordRefs.current[index] = el)}
-            className={`focus-word ${manualMode ? 'manual' : ''} ${isActive && !manualMode ? 'active' : ''}`}
+            className={`focus-word ${isActive && !manualMode ? 'active' : ''}`}
             style={{
               filter: manualMode
                 ? isActive
@@ -90,8 +90,9 @@ const TrueFocus = ({
         );
       })}
 
-      <motion.div
+      <motion.span
         className="focus-frame"
+        aria-hidden="true"
         animate={{
           x: focusRect.x,
           y: focusRect.y,
@@ -111,8 +112,8 @@ const TrueFocus = ({
         <span className="corner top-right"></span>
         <span className="corner bottom-left"></span>
         <span className="corner bottom-right"></span>
-      </motion.div>
-    </div>
+      </motion.span>
+    </h1>
   );
 };
 

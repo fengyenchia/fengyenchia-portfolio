@@ -1,15 +1,10 @@
-import type { Metadata } from "next";
-
 export const revalidate = 3600;
 
 import { db } from "@/lib/db";
+import { getPageMetadata } from "@/lib/seo";
 import HomeClient from "./HomeClient";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/",
-  },
-};
+export const metadata = getPageMetadata("home", "/");
 
 export default async function Home() {
   const profile = await db.profile.findMany();
