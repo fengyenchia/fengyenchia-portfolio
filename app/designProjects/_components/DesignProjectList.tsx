@@ -1,5 +1,3 @@
-"use client";
-
 import DesignCard from "@/app/designProjects/_components/designCard";
 
 interface DesignProjects {
@@ -11,7 +9,7 @@ interface DesignProjects {
   url: string;
 }
 
-export default function DesignProjectClient({ designProject }: { designProject: DesignProjects [] }) {
+export default function DesignProjectList({ designProject }: { designProject: DesignProjects [] }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
         {designProject.map((item) => (

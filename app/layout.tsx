@@ -6,7 +6,7 @@ import Menu from "../components/Menu"
 import MobileMenu from "../components/MobileMenu";
 import { ViewTransition } from "react";
 
-import { db } from "@/lib/db";
+import { getProfile } from "@/lib/profile";
 import { getPageMetadata } from "@/lib/seo";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
@@ -45,11 +45,8 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
 
-  // 從資料庫撈取第一筆 Profile 資料（個人網站通常只有一筆資料）
-  const profile = (await db.profile.findMany()).map((person) => ({
-    ...person,
-    imgSrc: localAvatars.get(person.imgSrc) ?? person.imgSrc,
-  }));
+  const { name, description, imgSrc } = await getProfile();
+  const profile = { name, description, imgSrc: localAvatars.get(imgSrc) ?? imgSrc };
 
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -78,8 +75,6 @@ export default async function RootLayout({
             </main>
           </div>
 
-          {/* footer(手機、平板) */}
-          {/* <MobileFooter /> */}
           </div>
 
       </body>

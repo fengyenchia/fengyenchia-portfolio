@@ -1,68 +1,23 @@
 "use client";
 import { sendGAEvent } from "@next/third-parties/google";
-import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconMail } from "@tabler/icons-react";
+import { socialLinks } from "./navigation";
 
 export default function MobileFooter() {
   return (
     <div className="lg:hidden flex items-center justify-around gap-3 py-4">
-      <a
-        href="https://www.instagram.com/yenchia._.0504/"
-        target="_blank"
-        rel="noreferrer noopener"
-        className="inline-flex h-10 w-10 items-center justify-center transition hover:text-ink hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-        onClick={() =>
-          sendGAEvent("event", "social_click", {
-            platform: "instagram",
-            device_view: "mobile_burger",
-          })
-        }
-        aria-label="Instagram"
-      >
-        <IconBrandInstagram size={24} stroke={1.8} />
-      </a>
-      <a
-        href="mailto:yanjia20050504@gmail.com"
-        className="inline-flex h-10 w-10 items-center justify-center transition hover:text-ink hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-        onClick={() =>
-          sendGAEvent("event", "social_click", {
-            platform: "email",
-            device_view: "mobile_burger",
-          })
-        }
-        aria-label="Email"
-      >
-        <IconMail size={24} stroke={1.8} />
-      </a>
-      <a
-        href="https://www.linkedin.com/in/fengyenchia/"
-        target="_blank"
-        rel="noreferrer noopener"
-        className="inline-flex h-10 w-10 items-center justify-center transition hover:text-ink hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-        onClick={() =>
-          sendGAEvent("event", "social_click", {
-            platform: "linkedIn",
-            device_view: "mobile_burger",
-          })
-        }
-        aria-label="LinkedIn"
-      >
-        <IconBrandLinkedin size={24} stroke={1.8} />
-      </a>
-      <a
-        href="https://github.com/fengyenchia"
-        target="_blank"
-        rel="noreferrer noopener"
-        className="inline-flex h-10 w-10 items-center justify-center transition hover:text-ink hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-        onClick={() =>
-          sendGAEvent("event", "social_click", {
-            platform: "gitHub",
-            menu_type: "mobile_burger",
-          })
-        }
-        aria-label="GitHub"
-      >
-        <IconBrandGithub size={24} stroke={1.8} />
-      </a>
+      {Object.entries(socialLinks).map(([platform, { href, label, Icon, opensInNewTab, mobileUrlSuffix }]) => (
+        <a
+          key={platform}
+          href={href + mobileUrlSuffix}
+          target={opensInNewTab ? "_blank" : undefined}
+          rel={opensInNewTab ? "noreferrer noopener" : undefined}
+          className="inline-flex h-10 w-10 items-center justify-center transition hover:text-ink hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+          onClick={() => sendGAEvent("event", "social_click", { platform, menu_type: "mobile_burger" })}
+          aria-label={label}
+        >
+          <Icon size={24} stroke={1.8} />
+        </a>
+      ))}
     </div>
   );
 }

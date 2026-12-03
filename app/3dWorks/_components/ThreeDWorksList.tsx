@@ -1,5 +1,3 @@
-"use client";
-
 import Video from "@/app/3dWorks/_components/video";
 
 interface ThreeDWorks {
@@ -11,7 +9,7 @@ interface ThreeDWorks {
   scaleClass?: string | null;
 }
 
-export default function ThreeDWorksClient({ threeDWorks }: { threeDWorks: ThreeDWorks [] }) {
+export default function ThreeDWorksList({ threeDWorks }: { threeDWorks: ThreeDWorks [] }) {
   return (
     <div className="flex flex-col gap-6 w-full">
         {threeDWorks.map((item) => (

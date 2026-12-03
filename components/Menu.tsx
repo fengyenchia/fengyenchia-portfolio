@@ -1,32 +1,13 @@
 "use client";
 
-import "../app/globals.css";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconMail } from "@tabler/icons-react";
 import { sendGAEvent } from "@next/third-parties/google";
+import { navItems, socialLinks, type NavigationProfile } from "./navigation";
 
-interface Profile {
-  id: string;
-  name: string;
-  description: string;
-  imgSrc: string;
-  motto: string;
-}
-
-const navItems = [
-  { href: "/", label: "Home", itemName: "home" },
-  { href: "/about", label: "About", itemName: "about" },
-  { href: "/designProjects", label: "Design Projects", itemName: "designProjects" },
-  { href: "/programmingProjects", label: "Programming Projects", itemName: "programmingProjects" },
-  { href: "/exhibitionWorks", label: "Exhibition Works", itemName: "exhibitionWorks" },
-  { href: "/3dWorks", label: "3D Works", itemName: "3dWorks" },
-];
-
-export default function Menu({ profile }: { profile: Profile[] }) {
+export default function Menu({ profile: person }: { profile: NavigationProfile }) {
   const pathname = usePathname();
-  const person = profile[0];
 
   return (
     <aside className="hidden p-8 lg:block">
@@ -46,10 +27,19 @@ export default function Menu({ profile }: { profile: Profile[] }) {
         <p className="profile-description pb-2 text-center text-white">{person.description}</p>
 
         <div className="flex w-full justify-evenly py-3 text-white">
-          <a href="https://www.instagram.com/yenchia._.0504" target="_blank" rel="noreferrer noopener" aria-label="Instagram" onClick={() => sendGAEvent("event", "social_click", { platform: "instagram", menu_type: "desktop_sidebar" })} className="inline-flex h-10 w-10 items-center justify-center transition hover:scale-110 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><IconBrandInstagram size={24} stroke={1.8} /></a>
-          <a href="mailto:yanjia20050504@gmail.com" aria-label="Email" onClick={() => sendGAEvent("event", "social_click", { platform: "email", menu_type: "desktop_sidebar" })} className="inline-flex h-10 w-10 items-center justify-center transition hover:scale-110 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><IconMail size={24} stroke={1.8} /></a>
-          <a href="https://www.linkedin.com/in/fengyenchia" target="_blank" rel="noreferrer noopener" aria-label="LinkedIn" onClick={() => sendGAEvent("event", "social_click", { platform: "linkedin", menu_type: "desktop_sidebar" })} className="inline-flex h-10 w-10 items-center justify-center transition hover:scale-110 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><IconBrandLinkedin size={24} stroke={1.8} /></a>
-          <a href="https://github.com/fengyenchia" target="_blank" rel="noreferrer noopener" aria-label="GitHub" onClick={() => sendGAEvent("event", "social_click", { platform: "github", menu_type: "desktop_sidebar" })} className="inline-flex h-10 w-10 items-center justify-center transition hover:scale-110 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><IconBrandGithub size={24} stroke={1.8} /></a>
+          {Object.entries(socialLinks).map(([platform, { href, label, Icon, opensInNewTab }]) => (
+            <a
+              key={platform}
+              href={href}
+              target={opensInNewTab ? "_blank" : undefined}
+              rel={opensInNewTab ? "noreferrer noopener" : undefined}
+              aria-label={label}
+              onClick={() => sendGAEvent("event", "social_click", { platform, menu_type: "desktop_sidebar" })}
+              className="inline-flex h-10 w-10 items-center justify-center transition hover:scale-110 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <Icon size={24} stroke={1.8} />
+            </a>
+          ))}
         </div>
 
         <nav aria-label="主要導覽" className="nav-label flex flex-col gap-2 pt-2 text-center font-mono text-white">

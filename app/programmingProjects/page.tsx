@@ -2,7 +2,7 @@ export const revalidate = 3600;
 
 import { db } from "@/lib/db";
 import { getPageMetadata } from "@/lib/seo";
-import ProgrammingProjectClient from "./_components/ProgrammingProjectClient";
+import ProgrammingProjectList from "./_components/ProgrammingProjectList";
 
 import FadeIn from "@/components/fadeIn";
 
@@ -49,7 +49,7 @@ export default async function Programming_Project() {
 
         {/* all cards */}
         <FadeIn>
-          <ProgrammingProjectClient programmingProject={programmingProject} />
+          <ProgrammingProjectList programmingProject={programmingProject} />
         </FadeIn>
       </div>
 

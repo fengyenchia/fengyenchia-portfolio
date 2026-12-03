@@ -1,6 +1,5 @@
 "use client";
 
-import "../app/globals.css";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,30 +8,13 @@ import { useAnimate } from "motion/react-mini";
 import MobileFooter from "./MobileFooter";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import { sendGAEvent } from "@next/third-parties/google";
+import { navItems, type NavigationProfile } from "./navigation";
 
-interface Profile {
-  id: string;
-  name: string;
-  description: string;
-  imgSrc: string;
-  motto: string;
-}
-
-const navItems = [
-  { href: "/", label: "Home", itemName: "home" },
-  { href: "/about", label: "About", itemName: "about" },
-  { href: "/designProjects", label: "Design Projects", itemName: "designProjects" },
-  { href: "/programmingProjects", label: "Programming Projects", itemName: "programmingProjects" },
-  { href: "/exhibitionWorks", label: "Exhibition Works", itemName: "exhibitionWorks" },
-  { href: "/3dWorks", label: "3D Works", itemName: "3dWorks" },
-];
-
-export default function MobileMenu({ profile }: { profile: Profile[] }) {
+export default function MobileMenu({ profile: person }: { profile: NavigationProfile }) {
   const [open, setOpen] = useState(false);
   const [dialogRef, animate] = useAnimate<HTMLDialogElement>();
   const exitAnimation = useRef<ReturnType<typeof animate> | null>(null);
   const pathname = usePathname();
-  const person = profile[0];
 
   function openMenu(event: MouseEvent<HTMLButtonElement>) {
     const dialog = dialogRef.current;

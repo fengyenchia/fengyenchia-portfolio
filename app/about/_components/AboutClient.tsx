@@ -29,13 +29,11 @@ import type { ComponentType } from "react";
 import LogoLoop from '@/app/about/_components/LogoLoop';
 import SkillCard from '@/app/about/_components/skillCard';
 import FadeIn from "@/components/fadeIn";
-import { IconBrandBlender, IconBrandFacebook, IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconBrandLinktree, IconBrandX, IconCode, IconMail, IconWorld } from "@tabler/icons-react";
+import { socialLinks } from "@/components/navigation";
+import { IconBrandBlender, IconBrandFacebook, IconBrandLinktree, IconBrandX, IconCode, IconWorld } from "@tabler/icons-react";
 
 const socialLogos = [
-  { node: <IconBrandInstagram />, title: "Instagram", href: "https://www.instagram.com/yenchia._.0504" },
-  { node: <IconMail />, title: "Email", href: "mailto:yanjia20050504@gmail.com" },
-  { node: <IconBrandLinkedin />, title: "LinkedIn", href: "https://www.linkedin.com/in/fengyenchia" },
-  { node: <IconBrandGithub />, title: "GitHub", href: "https://github.com/fengyenchia" },
+  ...Object.values(socialLinks).map(({ Icon, label, href }) => ({ node: <Icon />, title: label, href })),
   { node: <IconBrandX />, title: "X", href: "https://x.com/fengyenchia" },
   { node: <IconBrandFacebook />, title: "facebook", href: "https://www.facebook.com/fengyenchia0504/" },
   { node: <IconCode />, title: "openproccessing", href: "https://openprocessing.org/user/522490/" },

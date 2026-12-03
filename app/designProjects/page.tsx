@@ -2,7 +2,7 @@ export const revalidate = 3600;
 
 import { db } from "@/lib/db";
 import { getPageMetadata } from "@/lib/seo";
-import DesignProjectClient from "./_components/DesignProjectClient";
+import DesignProjectList from "./_components/DesignProjectList";
 
 import Image from "next/image"
 
@@ -26,7 +26,7 @@ export default async function DesignProject() {
 
         {/* all card */}
         <FadeIn>
-          <DesignProjectClient designProject={designProject} />
+          <DesignProjectList designProject={designProject} />
         </FadeIn>
 
 

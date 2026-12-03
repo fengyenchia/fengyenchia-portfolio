@@ -3,17 +3,9 @@
 import TextType from "@/app/_components/TextType";
 import HomeTitle from "./home-title/HomeTitle";
 
-interface Profile {
-  id: string;
-  name: string;
-  description: string;
-  imgSrc: string;
-  motto: string;
-}
-
 const name = "Yen-Chia, Feng";
 
-export default function HomeClient({ profile }: { profile: Profile[] }) {
+export default function HomeClient({ motto }: { motto: string }) {
   return (
     <div className="flex flex-col justify-center items-center gap-8 md:gap-12 w-full h-full text-center text-primary">
         <div className="flex w-full flex-col items-center gap-5">
@@ -22,7 +14,7 @@ export default function HomeClient({ profile }: { profile: Profile[] }) {
         </div>
         <div className="hero-motto pb-2">
             <TextType 
-                text={[profile[0].motto]}
+                text={[motto]}
                 typingSpeed={80}
                 pauseDuration={1500}
                 showCursor

@@ -1,5 +1,3 @@
-"use client";
-
 import ProgrammingCard from "@/app/programmingProjects/_components/programmingCard";
 
 interface ProgrammingProjects {
@@ -14,7 +12,7 @@ interface ProgrammingProjects {
   website2_url_word?: string;
 }
 
-export default function ProgrammingProjectClient({ programmingProject }: { programmingProject: ProgrammingProjects [] }) {
+export default function ProgrammingProjectList({ programmingProject }: { programmingProject: ProgrammingProjects [] }) {
   return (
     <div className="grid grid-cols-1 gap-6 w-full">
         {programmingProject.map((item) => (

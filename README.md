@@ -1,5 +1,3 @@
-<img src="./public/favicon.ico" width="36" height="36" alt="" />
-
 # Yen-Chia Portfolio
 
 馮妍嘉（Yen-Chia）的個人作品集，展示網頁開發、互動設計、視覺設計、展覽與 3D 作品。[瀏覽正式網站](https://www.fengyenchia.com/)

@@ -3,7 +3,7 @@ export const revalidate = 3600;
 import { db } from "@/lib/db";
 import { THREE_COLUMN_MOBILE_IMAGE_SIZES } from "@/lib/image-sizes";
 import { getPageMetadata } from "@/lib/seo";
-import ThreeDWorksClient from "./_components/ThreeDWorksClient";
+import ThreeDWorksList from "./_components/ThreeDWorksList";
 
 import Image from "next/image"
 
@@ -16,6 +16,14 @@ const printingImages = ["/3d/2.webp", "/3d/3.webp", "/3d/1.webp"];
 
 export default async function Three_D_Works() {
   const videoWorks = await db.threeDWorks.findMany({
+    select: {
+      id: true,
+      title: true,
+      year: true,
+      videoUrl: true,
+      aspect: true,
+      scaleClass: true,
+    },
     orderBy: {
       year: "desc",
     },
@@ -33,7 +41,7 @@ export default async function Three_D_Works() {
         <hr className="border-primary/20" />
 
         {/* 1. 3D 影片作品列表 */}
-        <ThreeDWorksClient threeDWorks={videoWorks}/>
+        <ThreeDWorksList threeDWorks={videoWorks}/>
 
         {/* 2. 3D 列印模型區 */}
         <hr className="border-primary/20" />
