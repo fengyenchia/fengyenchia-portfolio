@@ -1,96 +1,62 @@
+<img src="./public/favicon.ico" width="36" height="36" alt="" />
+
 # Yen-Chia Portfolio
 
-馮妍嘉（Yen-Chia）的個人作品集網站，展示網頁開發、互動設計、視覺設計、展覽與 3D 作品。網站採用 Next.js App Router 建置，內容由 Supabase PostgreSQL 管理，並以 Prisma 提供型別安全的資料存取。
-
-[瀏覽正式網站](https://www.fengyenchia.com/)
+馮妍嘉（Yen-Chia）的個人作品集，展示網頁開發、互動設計、視覺設計、展覽與 3D 作品。[瀏覽正式網站](https://www.fengyenchia.com/)
 
 ![Yen-Chia Portfolio 預覽](./public/og-image.png)
-
-## 特色
-
-- 響應式作品集介面：桌面側欄與手機抽屜式導覽。
-- 3D 影片預覽：支援鍵盤開啟、`Escape` 關閉、關閉按鈕焦點與原生影片控制列。
-- 搜尋引擎最佳化：Metadata、Open Graph 圖片、`robots.txt` 與 sitemap。
-- 效能處理：公開頁面採 ISR，每小時重新驗證；非首屏作品圖片採延遲載入。
-- 使用者行為分析：透過 Google Analytics 記錄導覽與社群連結點擊。
 
 ## 技術棧
 
 | 類別 | 技術 |
 | --- | --- |
-| 框架 | Next.js 16、React 19、TypeScript |
-| 樣式 | Tailwind CSS 4 |
-| 資料庫 | Supabase PostgreSQL |
-| ORM | Prisma 6 |
-| 動畫 | Motion、GSAP、React View Transition |
-| 圖示 | Tabler Icons |
-| 分析 | Google Analytics（`@next/third-parties`） |
-| 套件管理 | pnpm |
+| 前端 | Next.js 16、React 19、TypeScript、Tailwind CSS 4 |
+| 資料 | Supabase PostgreSQL、Prisma 6；由伺服器端直接讀取 |
+| 動畫與圖示 | Motion、CSS 動畫、React View Transition、Tabler Icons |
+| 部署與分析 | Vercel、Google Analytics |
 
-## 網站路由
+## 頁面與內容
 
-| 路由 | 說明 |
-| --- | --- |
-| `/` | 首頁與個人介紹入口 |
-| `/about` | 個人簡介、學經歷與技能 |
-| `/designProjects` | 視覺與互動設計作品 |
-| `/programmingProjects` | 程式與網頁開發作品 |
-| `/exhibitionWorks` | 展覽與動態視覺作品 |
-| `/3dWorks` | 3D 影像、影片與列印模型 |
+| 路由 | 內容 | 維護位置 |
+| --- | --- | --- |
+| `/` | 首頁、側欄資料與座右銘 | Supabase `Profile`；首頁元件在 [`app/_components/`](app/_components/) |
+| `/about` | 簡介、學經歷與技能 | Supabase `About_Content`、`About_Education`、`About_Experience`、`About_Skill` |
+| `/designProjects` | 設計作品 | Supabase `DesignProjects` |
+| `/programmingProjects` | 程式作品與兩組外部連結 | Supabase `ProgrammingProjects`；按鈕文字預設為「查看網站」和「Github」 |
+| `/exhibitionWorks` | 展覽作品 | [展覽頁](app/exhibitionWorks/page.tsx) 和 [`public/exhibition/`](public/exhibition/) |
+| `/3dWorks` | 3D 影片與列印模型 | Supabase `ThreeDWorks`；圖片素材在 [`public/3d/`](public/3d/) |
 
-## 專案結構
+## 資料夾結構
 
 ```text
 app/
-├── _components/                 # 首頁專屬動畫元件
-├── about/
-│   └── _components/             # About 頁專屬元件
-├── designProjects/
-│   └── _components/             # Design Projects 卡片與列表
-├── programmingProjects/
-│   └── _components/             # Programming Projects 卡片與列表
-├── exhibitionWorks/
-│   └── _components/             # 展覽頁專屬動態元件
-├── 3dWorks/
-│   └── _components/             # 3D 影片預覽與列表
-├── layout.tsx                   # 全域 layout、字體、Metadata、GA 與 ISR
-├── sitemap.ts                   # Sitemap
-└── robots.ts                    # Robots 規則
-
-components/                      # 跨頁共用導覽、Footer、動畫與按鈕
-lib/db.ts                        # Prisma Client 單例
+├── _components/             # 首頁元件
+│   ├── HomeClient.tsx
+│   └── home-title/          # 首頁名稱動畫
+├── about/                   # 簡介、學經歷與技能
+├── designProjects/          # 設計作品
+├── programmingProjects/     # 程式作品
+├── exhibitionWorks/         # 展覽作品
+├── 3dWorks/                  # 3D 作品
+├── globals.css               # 全域樣式與變數
+├── font-faces.css            # 自託管字型定義
+└── layout.tsx                # 全站共用版型
+components/                  # 跨頁共用元件
+lib/                         # Prisma、SEO 與圖片尺寸設定
 prisma/
-├── schema.prisma                # PostgreSQL schema
-├── migrations/0_baseline/       # 空白 Supabase 專案的初始 migration
-└── seed.ts                      # 開發資料初始化
-public/                          # 圖片、影片與 Open Graph 圖片
+├── schema.prisma            # 資料模型
+├── migrations/              # 資料庫遷移
+└── seed.ts                  # 開發用範例資料
+public/                      # 圖片、影片和 fonts/ 字型檔
 ```
 
-## 資料模型
-
-主要內容以以下 Prisma model 管理：
-
-- `Profile`：個人名稱、介紹、頭像與標語。
-- `About_Content`、`About_Education`、`About_Experience`、`About_Skill`：About 頁內容。
-- `DesignProjects`：設計作品、圖片、標籤與外部連結。
-- `ProgrammingProjects`：程式作品、雙連結與可自訂按鈕文字。
-- `ThreeDWorks`：3D 作品影片與顯示比例設定。
+- 頁面專用元件放在該頁的 `_components/`，共用元件放在 `components/`。
 
 ## 本機開發
 
-### 需求
-
-- Node.js 20 或更新版本
-- pnpm
-- 可連線的 Supabase PostgreSQL 專案
-
-### 安裝
-
-```bash
-pnpm install
-```
-
-建立 `.env`，並設定以下變數：
+- 需求：Node.js 20.9+、pnpm、Supabase PostgreSQL。
+- 安裝：`pnpm install`。
+- 在專案根目錄建立 `.env`；不要提交含資料庫連線字串的檔案。
 
 ```env
 DATABASE_URL=""
@@ -100,59 +66,24 @@ NEXT_PUBLIC_GA_ID=""
 
 | 變數 | 用途 |
 | --- | --- |
-| `DATABASE_URL` | Prisma 執行時使用的 PostgreSQL 連線字串。 |
-| `DIRECT_URL` | Prisma migration 使用的直接資料庫連線字串。 |
-| `NEXT_PUBLIC_GA_ID` | 選填。Google Analytics Measurement ID；未設定時不載入分析元件。 |
+| `DATABASE_URL` | 網站使用的資料庫連線 |
+| `DIRECT_URL` | Prisma migration 使用的直接連線 |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics Measurement ID，選填 |
 
-啟動開發伺服器：
+- 啟動或建置前，確認資料庫至少已有一筆 `Profile` 和一筆 `About_Content`。
+- 執行 `pnpm dev`，開啟 [http://localhost:3000](http://localhost:3000)。
 
-```bash
-pnpm dev
-```
+| 指令 | 用途 |
+| --- | --- |
+| `pnpm lint` | 執行 ESLint |
+| `pnpm build` / `pnpm start` | 建置 / 啟動正式版 |
+| `pnpm exec prisma generate` | 重新產生 Prisma Client |
 
-開啟 [http://localhost:3000](http://localhost:3000)。
+## 資料庫與部署
 
-## 常用指令
+- **空白 Supabase**：執行 `pnpm exec prisma migrate deploy` 套用 [初始 migration](prisma/migrations/0_baseline/migration.sql)，再另外匯入網站內容。
+- **既有資料庫**：不要重跑初始 SQL。只有在比對結構與遷移紀錄後，確認已符合 baseline 但未登記時，才使用 `pnpm exec prisma migrate resolve --applied 0_baseline`。
+- **Vercel**：設定同一組環境變數，確認部署環境可連線到已初始化的 Supabase。
 
-```bash
-# 啟動本機開發
-pnpm dev
-
-# 建置 production bundle
-pnpm build
-
-# 啟動 production server
-pnpm start
-
-# 執行 ESLint
-pnpm lint
-
-# 重新產生 Prisma Client
-pnpm prisma generate
-
-# 寫入開發用 seed 資料
-pnpm prisma db seed
-```
-
-## 資料庫變更
-
-新 Supabase 專案使用 `pnpm exec prisma migrate deploy` 套用 [初始 migration](prisma/migrations/0_baseline/migration.sql)。它會建立八張內容表、UUID 預設值和公開讀取政策，並登記 migration。初始化後需另行匯入個人簡介和作品資料。
-
-既有 Supabase 專案若已具備相同結構，需在比對實際結構與 `_prisma_migrations` 後執行一次 `pnpm exec prisma migrate resolve --applied 0_baseline`，再以 `migrate deploy` 套用後續 migration。這個指令只登記 baseline。此前的 migration 原檔可從 Git 歷史找回。
-
-修改 `prisma/schema.prisma` 後，在獨立開發環境建立並檢查 migration。開發資料庫與 shadow database 需具備 Supabase 的 `anon` 角色。seed 會先清空八張內容表，只適用於專用測試庫。
-
-```bash
-pnpm prisma migrate dev --name <change_name>
-pnpm prisma generate
-```
-
-## 部署
-
-專案適合部署至 Vercel。部署前請在專案環境變數中設定：
-
-- `DATABASE_URL`
-- `DIRECT_URL`
-- `NEXT_PUBLIC_GA_ID`（選填）
-
-部署後，請確認 Supabase 網路設定允許部署環境連線，並驗證 sitemap、Open Graph 圖片與 Google Analytics 是否正常載入。
+> [!WARNING]
+> `pnpm exec prisma db seed` 會清空八張內容表，只能用在可重置的開發資料庫。
