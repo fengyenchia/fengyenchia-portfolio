@@ -58,7 +58,7 @@ export default async function RootLayout({
       lang="zh-Hant"
       className={`${timesNewRoman.variable} site-backdrop min-h-dvh lg:overflow-hidden antialiased bg-center bg-cover bg-no-repeat`}
     >
-      <body className="flex min-h-dvh flex-col overflow-x-hidden font-serif lg:overflow-hidden">
+      <body className="flex min-h-dvh flex-col overflow-x-hidden font-content lg:overflow-hidden">
         {/* view transitions 動畫 */}
           <div className="flex flex-1 min-h-0 flex-col lg:flex-row">
           

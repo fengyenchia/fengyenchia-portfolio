@@ -39,7 +39,7 @@ export default async function Three_D_Works() {
         <hr className="border-primary/20" />
         <FadeIn>
           <div className="flex justify-between">
-            <h2 className="subtitle">3D Printing Models</h2>
+            <h2 className="subtitle font-serif">3D Printing Models</h2>
           </div>
         </FadeIn>
 

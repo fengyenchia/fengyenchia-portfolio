@@ -73,7 +73,7 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
               <div className="flex flex-col md:flex-row gap-2 md:gap-8 border border-primary/50 rounded-inner px-4 py-2 w-full">
                 <FadeIn>
                   <div className="flex flex-row md:flex-col gap-2 md:gap-0 items-baseline text-primary md:w-24 shrink-0 pb-2 md:pb-0 border-b border-primary/50 md:border-0">
-                    <h2 className="font-bold my-0 lg:my-2">Education</h2>
+                    <h2 className="font-serif font-bold my-0 lg:my-2">Education</h2>
                   </div>
                 </FadeIn>
 
@@ -103,7 +103,7 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
               <div className="flex flex-col md:flex-row gap-2 md:gap-8 border border-primary/50 rounded-inner px-4 py-2 w-full">
                 <FadeIn>
                   <div className="flex flex-row md:flex-col gap-2 md:gap-0 items-baseline text-primary md:w-24 shrink-0 pb-2 md:pb-0 border-b border-primary/50 md:border-0">
-                    <h2 className="font-bold my-0 lg:my-2">Experience</h2>
+                    <h2 className="font-serif font-bold my-0 lg:my-2">Experience</h2>
                   </div>
                 </FadeIn>
                 <FadeIn>
@@ -152,7 +152,7 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
     
     
             <div className="bg-blush-surface/30 rounded-inner p-4 w-full">
-              <h2 className="subtitle pb-3">Skill</h2>
+              <h2 className="subtitle font-serif pb-3">Skill</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
                 {/* skill */}
                 {aboutSkill.map((skill) => (

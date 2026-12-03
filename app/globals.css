@@ -4,6 +4,8 @@
 :root {
   --font-noto-sans-tc: "Noto Sans TC", "Noto Sans TC Fallback";
   --font-geist-mono: "Geist Mono", "Geist Mono Fallback";
+  --font-chinese-text: var(--font-noto-sans-tc), system-ui, sans-serif;
+  --font-ui-mono: var(--font-geist-mono), var(--font-chinese-text);
   --portfolio-primary: #6A7282;
   --portfolio-secondary: #5E6674;
   --portfolio-accent: #9396A1;
@@ -23,6 +25,8 @@
 }
 
 @theme inline {
+  /* Latin keeps the bundled Times face; Chinese skips system serif aliases. */
+  --font-content: var(--font-times-new-roman), var(--font-chinese-text);
   --font-serif: var(--font-times-new-roman), "Times New Roman", Times, "Liberation Serif", var(--font-noto-sans-tc), serif;
   --font-mono: var(--font-geist-mono), var(--font-noto-sans-tc), ui-monospace, monospace;
 
@@ -73,9 +77,13 @@ body {
 /* Shared typography roles. */
 @layer components {
   .hero-local-name,
+  .hero-motto,
+  .project-description,
   .about-intro,
-  .about-copy {
-    font-family: var(--font-noto-sans-tc), system-ui, sans-serif;
+  .about-copy,
+  .about-specialties,
+  .profile-name {
+    font-family: var(--font-chinese-text);
   }
 
   /* Give Chinese-heavy body copy a little more weight without changing headings. */
@@ -93,6 +101,7 @@ body {
   }
 
   .title {
+    @apply font-serif;
     display: inline-block;
     color: var(--portfolio-secondary);
     font-size: 1.25rem;
@@ -115,7 +124,7 @@ body {
   }
 
   .profile-description {
-    font-family: var(--font-mono);
+    font-family: var(--font-ui-mono);
     font-size: 0.75rem;
     line-height: 1rem;
     letter-spacing: 0.05em;
@@ -151,7 +160,7 @@ body {
   }
 
   .skill-tag {
-    font-family: var(--font-mono);
+    font-family: var(--font-ui-mono);
     font-size: 0.875rem;
     line-height: 1;
   }
@@ -162,7 +171,7 @@ body {
     border-radius: 9999px;
     background-color: rgb(255 255 255 / 32%);
     color: var(--portfolio-secondary);
-    font-family: var(--font-mono);
+    font-family: var(--font-ui-mono);
     font-size: 0.75rem;
     font-weight: 500;
     line-height: 1rem;
@@ -180,7 +189,7 @@ body {
   }
 
   .project-action {
-    font-family: var(--font-mono);
+    font-family: var(--font-ui-mono);
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.25rem;
