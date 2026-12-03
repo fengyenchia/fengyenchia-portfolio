@@ -1,7 +1,7 @@
 "use client";
 
 import TextType from "@/app/_components/TextType";
-import HomeTitle from "./_components/home-title/HomeTitle";
+import HomeTitle from "./home-title/HomeTitle";
 
 interface Profile {
   id: string;

@@ -2,7 +2,7 @@ export const revalidate = 3600;
 
 import { db } from "@/lib/db";
 import { getPageMetadata } from "@/lib/seo";
-import HomeClient from "./HomeClient";
+import HomeClient from "./_components/HomeClient";
 
 export const metadata = getPageMetadata("home", "/");
 
