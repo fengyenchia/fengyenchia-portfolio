@@ -72,6 +72,11 @@ body {
 }
 /* Shared typography roles. */
 @layer components {
+  .about-intro,
+  .about-copy {
+    font-family: var(--font-noto-sans-tc), system-ui, sans-serif;
+  }
+
   /* Give Chinese-heavy body copy a little more weight without changing headings. */
   .hero-motto,
   .project-description,

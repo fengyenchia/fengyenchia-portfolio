@@ -88,7 +88,7 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
                               {edu.year}
                             </p>
                           </div>
-                          <p className="about-detail text-primary/90">
+                          <p className="about-detail about-copy text-primary/90">
                             {edu.department}
                           </p>
 
@@ -119,7 +119,7 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
                             </p>
                           </div>
                           
-                          <p className="about-detail text-primary/90 text-left pr-2 md:pr-4 whitespace-pre-line">
+                          <p className="about-detail about-copy text-primary/90 text-left pr-2 md:pr-4 whitespace-pre-line">
                             {exp.description}
                           </p>
                           
