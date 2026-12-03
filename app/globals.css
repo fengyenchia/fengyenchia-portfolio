@@ -1,6 +1,9 @@
 @import "tailwindcss";
+@import "./font-faces.css";
 
 :root {
+  --font-noto-sans-tc: "Noto Sans TC", "Noto Sans TC Fallback";
+  --font-geist-mono: "Geist Mono", "Geist Mono Fallback";
   --portfolio-primary: #6A7282;
   --portfolio-secondary: #5E6674;
   --portfolio-accent: #9396A1;

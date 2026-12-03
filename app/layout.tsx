@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Noto_Sans_TC } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -13,25 +12,11 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 
 const timesNewRoman = localFont({
   src: [
-    { path: "./fonts/TimesNewRomanMTStd.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/TimesNewRomanMTStd-Bold.woff2", weight: "700", style: "normal" },
-    { path: "./fonts/TimesNewRomanMTStd-BoldIt.woff2", weight: "700", style: "italic" },
+    { path: "../public/fonts/TimesNewRomanMTStd.woff2", weight: "400", style: "normal" },
+    { path: "../public/fonts/TimesNewRomanMTStd-Bold.woff2", weight: "700", style: "normal" },
+    { path: "../public/fonts/TimesNewRomanMTStd-BoldIt.woff2", weight: "700", style: "italic" },
   ],
   variable: "--font-times-new-roman",
-  display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-});
-
-const notoSansTC = Noto_Sans_TC({
-  variable: "--font-noto-sans-tc",
-  display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   display: "swap",
   preload: false,
   adjustFontFallback: false,
@@ -71,7 +56,7 @@ export default async function RootLayout({
   return (
     <html
       lang="zh-Hant"
-      className={`${timesNewRoman.variable} ${notoSansTC.variable} ${geistMono.variable} site-backdrop min-h-dvh lg:overflow-hidden antialiased bg-center bg-cover bg-no-repeat`}
+      className={`${timesNewRoman.variable} site-backdrop min-h-dvh lg:overflow-hidden antialiased bg-center bg-cover bg-no-repeat`}
     >
       <body className="flex min-h-dvh flex-col overflow-x-hidden font-serif lg:overflow-hidden">
         {/* view transitions 動畫 */}
