@@ -42,7 +42,7 @@ export default function Menu({ profile }: { profile: Profile[] }) {
           </div>
         </div>
 
-        <p className="mt-5 text-center font-medium text-white">{person.name}</p>
+        <p className="profile-name mt-5 text-center font-medium text-white">{person.name}</p>
         <p className="profile-description pb-2 text-center text-white">{person.description}</p>
 
         <div className="flex w-full justify-evenly py-3 text-white">

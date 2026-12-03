@@ -72,6 +72,7 @@ body {
 }
 /* Shared typography roles. */
 @layer components {
+  .hero-local-name,
   .about-intro,
   .about-copy {
     font-family: var(--font-noto-sans-tc), system-ui, sans-serif;
@@ -107,6 +108,10 @@ body {
 
   .section-title {
     line-height: 1.75rem;
+  }
+
+  .profile-name {
+    letter-spacing: 0.4em;
   }
 
   .profile-description {
