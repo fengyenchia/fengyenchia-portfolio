@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import ReactBitsTechText from "./react-bits/TechText";
-import styles from "./TechText.module.css";
+import ReactBitsTechText from "../react-bits/TechText";
+import styles from "./HomeTitle.module.css";
 
 const desktopSizeRem = 3.75;
 const fontWeight = 600;
@@ -9,7 +9,7 @@ const titleStyle = {
   "--hero-title-weight": fontWeight,
 } as CSSProperties;
 
-export default function TechText({ text }: { text: string }) {
+export default function HomeTitle({ text }: { text: string }) {
   return (
     <div className={`${styles.title} font-mono`} style={titleStyle}>
       <h1 className="hero-title">{text}</h1>

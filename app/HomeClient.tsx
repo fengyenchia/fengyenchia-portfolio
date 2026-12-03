@@ -1,7 +1,7 @@
 "use client";
 
 import TextType from "@/app/_components/TextType";
-import TechText from "./_components/TechText";
+import HomeTitle from "./_components/home-title/HomeTitle";
 
 interface Profile {
   id: string;
@@ -16,7 +16,7 @@ const name = "Yen-Chia, Feng";
 export default function HomeClient({ profile }: { profile: Profile[] }) {
   return (
     <div className="flex flex-col justify-center items-center gap-8 md:gap-12 w-full h-full text-center text-primary">
-        <TechText text={name} />
+        <HomeTitle text={name} />
         <div className="hero-motto pb-2">
             <TextType 
                 text={[profile[0].motto]}
