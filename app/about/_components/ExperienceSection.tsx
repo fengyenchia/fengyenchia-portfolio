@@ -25,14 +25,14 @@ export default function ExperienceSection({ experiences }: { experiences: About_
         <h2 id="about-experience" className="my-0 font-serif font-bold lg:my-2">Experience</h2>
       </FadeIn>
       <FadeIn className="min-w-0 grow">
-        <div className="detail-text space-y-4 border-primary/50 text-primary md:border-s md:ps-4">
+        <div className="detail-text space-y-6 border-primary/50 pt-1 text-primary md:space-y-8 md:border-s md:ps-4 lg:pt-2">
           {categories.map(({ value, title }) => {
             const entries = newestFirst.filter(({ category }) => category === value);
             if (entries.length === 0) return null;
 
             return (
               <section key={value} className="space-y-2 md:ps-2">
-                <h3 className="font-serif font-bold">{title}</h3>
+                <h3 className="border-b border-primary/20 pb-2 font-serif text-base font-bold">{title}</h3>
                 <ul className="space-y-2">
                   {entries.map(({ id, role, organization, description, year }) => (
                     <li key={id} className="space-y-1 rounded-inner py-1 transition-all duration-500 hover:translate-x-1 hover:bg-white/20 hover:pe-2 lg:py-2">
@@ -40,8 +40,8 @@ export default function ExperienceSection({ experiences }: { experiences: About_
                         <p className="font-bold">{role}</p>
                         {year.trim() && <p className="about-detail shrink-0 text-primary/80 md:text-end">{year}</p>}
                       </div>
-                      {organization?.trim() && <p className="about-detail about-copy text-primary/90">{organization}</p>}
-                      {description?.trim() && <p className="about-detail about-copy whitespace-pre-line text-primary/90">{description}</p>}
+                      {organization?.trim() && <p className="about-detail text-primary/90">{organization}</p>}
+                      {description?.trim() && <p className="about-detail whitespace-pre-line text-primary/90">{description}</p>}
                     </li>
                   ))}
                 </ul>

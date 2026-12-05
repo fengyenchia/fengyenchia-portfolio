@@ -24,7 +24,7 @@ import ExperienceSection from './ExperienceSection';
 import type { About_Experience } from '@prisma/client';
 import FadeIn from "@/components/fadeIn";
 import { socialLinks } from "@/components/navigation";
-import { IconBrandBlender, IconBrandFacebook, IconBrandLinktree, IconBrandX, IconCode, IconWorld } from "@tabler/icons-react";
+import { IconBrandBlender, IconBrandFacebook, IconBrandX, IconCode, IconWorld } from "@tabler/icons-react";
 
 const socialLogos = [
   ...Object.values(socialLinks).map(({ Icon, label, href }) => ({ node: <Icon />, title: label, href })),
@@ -33,7 +33,6 @@ const socialLogos = [
   { node: <IconCode />, title: "openproccessing", href: "https://openprocessing.org/user/522490/" },
   { node: <IconWorld />, title: "my website", href: "http://fengyenchia.github.io/my-page/" },
   { node: <IconBrandBlender />, title: "my 3d website", href: "https://blender-portfolio.fengyenchia.com/" },
-  { node: <IconBrandLinktree />, title: "linkTree", href: "https://linktr.ee/yenchia" },
 ];
 
 export default function AboutClient({ aboutContent, aboutEducation, aboutExperience, aboutSkill }: { aboutContent: About_Content[]; aboutEducation: About_Education[]; aboutExperience: About_Experience[]; aboutSkill: About_Skill[] }) {
