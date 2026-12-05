@@ -1,6 +1,6 @@
 ---
 title: "Blender Portfolio Website"
-summary: "Yen-Chia, Feng 的 Blender 課程作品集網站，收錄 Computer Animation 的作業。網站以 MDX 整理作品脈絡，呈現製作概念、節點截圖、過程紀錄、影片與可下載素材。"
+summary: "Yen-Chia Feng 的 Blender 課程作品集網站，收錄 Computer Animation 的作業。網站以 MDX 整理作品脈絡，呈現製作概念、節點截圖、過程紀錄、影片與可下載素材。"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/programming/blender.png"
 time: "Summer 2026"
 sortDate: "2026"

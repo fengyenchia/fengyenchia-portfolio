@@ -3,7 +3,7 @@
 import TextType from "@/app/_components/TextType";
 import HomeTitle from "./home-title/HomeTitle";
 
-const name = "Yen-Chia, Feng";
+const name = "Yen-Chia Feng";
 
 export default function HomeClient({ motto }: { motto: string }) {
   return (

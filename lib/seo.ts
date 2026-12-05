@@ -23,7 +23,7 @@ export function getProjectMetadata({ title, description, path, image }: {
   path: string;
   image?: string;
 }): Metadata {
-  const pageTitle = `${title}｜馮妍嘉 Yen-Chia, Feng`;
+  const pageTitle = `${title}｜馮妍嘉 Yen-Chia Feng`;
   const summary = description.replace(/\s+/g, " ").trim();
 
   return {

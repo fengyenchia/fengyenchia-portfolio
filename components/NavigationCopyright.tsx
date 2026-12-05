@@ -3,7 +3,7 @@ export default function NavigationCopyright() {
 
   return (
     <small className="block text-center font-serif text-xs leading-relaxed lg:text-white">
-      © {currentYear} Yen-Chia, Feng. All rights reserved.
+      © {currentYear} Yen-Chia Feng. All rights reserved.
     </small>
   );
 }
