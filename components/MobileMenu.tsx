@@ -6,9 +6,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAnimate } from "motion/react-mini";
 import MobileFooter from "./MobileFooter";
+import NavigationCopyright from "./NavigationCopyright";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import { sendGAEvent } from "@next/third-parties/google";
-import { navItems, type NavigationProfile } from "./navigation";
+import { getNavigationCurrent, navItems, type NavigationProfile } from "./navigation";
 
 export default function MobileMenu({ profile: person }: { profile: NavigationProfile }) {
   const [open, setOpen] = useState(false);
@@ -110,23 +111,26 @@ export default function MobileMenu({ profile: person }: { profile: NavigationPro
               <div className="flex min-h-full flex-col">
                 <nav aria-label="主要導覽" className="nav-label flex flex-col gap-4 text-center font-mono">
                   {navItems.map((item) => {
-                    const isActive = pathname === item.href;
+                    const current = getNavigationCurrent(pathname, item.href);
                     return (
                       <Link
                         key={item.href}
                         href={item.href}
                         transitionTypes={["page-navigation"]}
-                        aria-current={isActive ? "page" : undefined}
+                        aria-current={current}
                         onNavigate={closeMenu}
                         onClick={() => sendGAEvent("event", "menu_click", { item_name: item.itemName, menu_type: "mobile_burger" })}
-                        className={`w-full rounded-inner border py-2 transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${isActive ? "border-secondary/40 bg-white/70" : "border-secondary/20 bg-white/25 hover:bg-white/60"}`}
+                        className={`w-full rounded-inner border py-2 transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${current ? "border-secondary/40 bg-white/70" : "border-secondary/20 bg-white/25 hover:bg-white/60"}`}
                       >
                         {item.label}
                       </Link>
                     );
                   })}
                 </nav>
-                <div className="mt-auto"><MobileFooter /></div>
+                <div className="mt-auto shrink-0 pt-2">
+                  <MobileFooter />
+                  <NavigationCopyright />
+                </div>
               </div>
             </div>
           </div>

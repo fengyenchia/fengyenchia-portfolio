@@ -1,6 +1,22 @@
 import type { NextConfig } from "next";
 
+const projectContent = [
+  "./app/designProjects/_content/*.md",
+  "./app/programmingProjects/_content/*.md",
+  "./app/hciProjects/_content/*.md",
+];
+
 const nextConfig: NextConfig = {
+  // Each project route can access all sources to resolve cross-listed projects.
+  outputFileTracingIncludes: {
+    "/designProjects": projectContent,
+    "/designProjects/*": projectContent,
+    "/programmingProjects": projectContent,
+    "/programmingProjects/*": projectContent,
+    "/hciProjects": projectContent,
+    "/hciProjects/*": projectContent,
+    "/sitemap.xml": projectContent,
+  },
   async headers() {
     return [
       {
@@ -24,6 +40,7 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/storage/v1/object/public/**',
       },
+      new URL('https://raw.githubusercontent.com/fengyenchia/tiger-camera/main/assets/showcase/tiger-camera.png'),
     ],
   },
 };

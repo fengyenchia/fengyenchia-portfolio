@@ -1,4 +1,5 @@
 import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconMail } from "@tabler/icons-react";
+import { projectListPaths } from "@/lib/project-paths";
 
 export interface NavigationProfile {
   name: string;
@@ -9,11 +10,17 @@ export interface NavigationProfile {
 export const navItems = [
   { href: "/", label: "Home", itemName: "home" },
   { href: "/about", label: "About", itemName: "about" },
-  { href: "/designProjects", label: "Design Projects", itemName: "designProjects" },
-  { href: "/programmingProjects", label: "Programming Projects", itemName: "programmingProjects" },
+  { href: projectListPaths.design, label: "Design Projects", itemName: "designProjects" },
+  { href: projectListPaths.programming, label: "Programming Projects", itemName: "programmingProjects" },
+  { href: projectListPaths.hci, label: "HCI Projects", itemName: "hciProjects" },
   { href: "/exhibitionWorks", label: "Exhibition Works", itemName: "exhibitionWorks" },
   { href: "/3dWorks", label: "3D Works", itemName: "3dWorks" },
 ];
+
+export function getNavigationCurrent(pathname: string | null, href: string): "page" | "location" | undefined {
+  if (pathname === href) return "page";
+  if (href !== "/" && pathname?.startsWith(`${href}/`)) return "location";
+}
 
 export const socialLinks = {
   instagram: {

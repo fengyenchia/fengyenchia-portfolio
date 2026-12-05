@@ -1,6 +1,6 @@
 export const revalidate = 3600;
 
-import { db } from "@/lib/db";
+import { getProjects } from "@/lib/project-markdown";
 import { getPageMetadata } from "@/lib/seo";
 import ProgrammingProjectList from "./_components/ProgrammingProjectList";
 
@@ -9,31 +9,7 @@ import FadeIn from "@/components/fadeIn";
 export const metadata = getPageMetadata("programmingProjects", "/programmingProjects");
 
 export default async function Programming_Project() {
-  let programmingProject;
-
-  try {
-    programmingProject = await db.programmingProjects.findMany({
-      orderBy: { year: "desc" },
-    });
-  } catch (error) {
-    if (error && typeof error === "object" && "code" in error && error.code === "P2022") {
-      programmingProject = await db.programmingProjects.findMany({
-        select: {
-          id: true,
-          title: true,
-          year: true,
-          description: true,
-          imgSrc: true,
-          website1_url: true,
-          website2_url: true,
-          website2_url_word: true,
-        },
-        orderBy: { year: "desc" },
-      });
-    } else {
-      throw error;
-    }
-  }
+  const projects = await getProjects("programming");
 
   return (
     <div className="custom-scrollbar w-full h-full p-4 md:p-8 lg:rounded-xl bg-surface-panel overflow-y-auto overflow-x-hidden flex flex-col gap-10">
@@ -49,7 +25,7 @@ export default async function Programming_Project() {
 
         {/* all cards */}
         <FadeIn>
-          <ProgrammingProjectList programmingProject={programmingProject} />
+          <ProgrammingProjectList projects={projects} />
         </FadeIn>
       </div>
 

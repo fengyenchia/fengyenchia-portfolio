@@ -16,3 +16,25 @@ export function getPageMetadata(page: keyof typeof pageSeo, canonical?: string):
     },
   };
 }
+
+export function getProjectMetadata({ title, description, path, image }: {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+}): Metadata {
+  const pageTitle = `${title}｜馮妍嘉`;
+  const summary = description.replace(/\s+/g, " ").trim();
+
+  return {
+    title: pageTitle,
+    description: summary,
+    alternates: { canonical: path },
+    openGraph: {
+      title: pageTitle,
+      description: summary,
+      images: image || "/og-image.png",
+      url: path,
+    },
+  };
+}

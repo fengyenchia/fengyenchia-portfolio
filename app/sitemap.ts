@@ -1,8 +1,25 @@
 import type { MetadataRoute } from "next";
+import { getProjects } from "@/lib/project-markdown";
+import { projectDetailPath, projectListPaths } from "@/lib/project-paths";
 
 const baseUrl = "https://www.fengyenchia.com";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [designProjects, programmingProjects, hciProjects] = await Promise.all([
+    getProjects("design"),
+    getProjects("programming"),
+    getProjects("hci"),
+  ]);
+
+  const detailPaths = [
+    ...(hciProjects.length > 0 ? [projectListPaths.hci] : []),
+    ...[...designProjects, ...programmingProjects, ...hciProjects]
+      .filter(({ section, canonicalSection }) => section === canonicalSection)
+      .map(({ id, section }) => projectDetailPath(section, id)),
+  ];
+
   return [
     {
       url: `${baseUrl}/`,
@@ -40,5 +57,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...detailPaths.map((path) => ({ url: `${baseUrl}${path}` })),
   ];
 }

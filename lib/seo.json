@@ -19,6 +19,11 @@
     "description": "程式專案總覽，涵蓋網頁開發、互動遊戲、生成藝術與程式工具。",
     "shareTitle": "馮妍嘉的程式作品｜網頁開發、遊戲與生成藝術"
   },
+  "hciProjects": {
+    "title": "HCI Projects",
+    "description": "馮妍嘉的人機互動（HCI）作品與案例。",
+    "shareTitle": "馮妍嘉的人機互動作品｜HCI Projects"
+  },
   "exhibitionWorks": {
     "title": "Exhibition Works",
     "description": "展覽作品總覽，收錄展覽主視覺、動態影像與平面創作。",

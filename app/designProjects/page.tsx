@@ -1,6 +1,6 @@
 export const revalidate = 3600;
 
-import { db } from "@/lib/db";
+import { getProjects } from "@/lib/project-markdown";
 import { getPageMetadata } from "@/lib/seo";
 import DesignProjectList from "./_components/DesignProjectList";
 
@@ -11,7 +11,7 @@ import FadeIn from "@/components/fadeIn";
 export const metadata = getPageMetadata("designProjects", "/designProjects");
 
 export default async function DesignProject() {
-  const designProject = await db.designProjects.findMany();
+  const projects = await getProjects("design");
   return (
     <div className="custom-scrollbar w-full h-full p-4 md:p-8 lg:rounded-xl bg-surface-panel overflow-y-auto overflow-x-hidden flex flex-col gap-10">
 
@@ -26,7 +26,7 @@ export default async function DesignProject() {
 
         {/* all card */}
         <FadeIn>
-          <DesignProjectList designProject={designProject} />
+          <DesignProjectList projects={projects} />
         </FadeIn>
 
 

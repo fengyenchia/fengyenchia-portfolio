@@ -9,7 +9,8 @@
 | 類別 | 技術 |
 | --- | --- |
 | 前端 | Next.js 16、React 19、TypeScript、Tailwind CSS 4 |
-| 資料 | Supabase PostgreSQL、Prisma 6；由伺服器端直接讀取 |
+| 資料 | Markdown 作品資料；Supabase PostgreSQL、Prisma 6（首頁、About 與 3D 作品） |
+| 作品圖片 | Supabase Storage；Markdown 只存公開網址 |
 | 動畫與圖示 | Motion、CSS 動畫、React View Transition、Tabler Icons |
 | 部署與分析 | Vercel、Google Analytics |
 
@@ -19,8 +20,9 @@
 | --- | --- | --- |
 | `/` | 首頁、側欄資料與座右銘 | Supabase `Profile`；首頁元件在 [`app/_components/`](app/_components/) |
 | `/about` | 簡介、學經歷與技能 | Supabase `About_Content`、`About_Education`、`About_Experience`、`About_Skill` |
-| `/designProjects` | 設計作品 | Supabase `DesignProjects` |
-| `/programmingProjects` | 程式作品與兩組外部連結 | Supabase `ProgrammingProjects`；按鈕文字預設為「查看網站」和「Github」 |
+| `/designProjects` | 設計作品 | [`app/designProjects/_content/`](app/designProjects/_content/)；卡片外連預設「查看專案」 |
+| `/programmingProjects` | 程式作品與外部連結 | [`app/programmingProjects/_content/`](app/programmingProjects/_content/)；卡片外連預設「查看網站」和「Github」 |
+| `/hciProjects` | HCI 作品與案例 | [`app/hciProjects/_content/`](app/hciProjects/_content/)；卡片外連預設「GitHub」 |
 | `/exhibitionWorks` | 展覽作品 | [展覽頁](app/exhibitionWorks/page.tsx) 和 [`public/exhibition/`](public/exhibition/) |
 | `/3dWorks` | 3D 影片與列印模型 | Supabase `ThreeDWorks`；圖片素材在 [`public/3d/`](public/3d/) |
 
@@ -33,7 +35,11 @@ app/
 │   └── home-title/          # 首頁名稱動畫
 ├── about/                   # 簡介、學經歷與技能
 ├── designProjects/          # 設計作品
+│   └── _content/             # 每份 Markdown 包含卡片資訊及詳細內文
 ├── programmingProjects/     # 程式作品
+│   └── _content/
+├── hciProjects/              # 人機互動作品
+│   └── _content/
 ├── exhibitionWorks/         # 展覽作品
 ├── 3dWorks/                  # 3D 作品
 ├── globals.css               # 全域樣式與變數
@@ -49,6 +55,41 @@ public/                      # 圖片、影片和 fonts/ 字型檔
 ```
 
 - 頁面專用元件放在該頁的 `_components/`，共用元件放在 `components/`。
+
+## 編輯作品
+
+- 新增作品只要建立一份 Markdown，不需要 UUID 或 Supabase 資料列。例如 `app/designProjects/_content/my-new-project.md` 就會產生 `/designProjects/my-new-project`。檔名建議用英文小寫與連字號。
+- 作品網址由檔名決定，發布後請保留檔名。作品不再使用舊的 UUID 網址。
+- 檔頭的 `summary` 是卡片簡介；`cover` 放 Supabase Storage 公開網址。`time`、`members`、`tags` 都可省略。詳細頁的成員顯示在標題下方，時間和逗號分隔的標籤在寬畫面靠右、窄畫面靠左。`time` 可填 `Summer 2026` 之類的文字，時間和成員也會顯示在卡片上。
+- `cardLinks` 只控制卡片按鈕，`label` 不填就用該分類的預設字。詳細頁的「相關連結」由 Markdown 內文手動維護。
+- `cover` 用於列表卡片和分享預覽，不會自動出現在詳細頁。內文圖片獨立成一段，寫成 `![替代文字](圖片網址 "選填圖說")`。引號內的圖說會顯示在圖片下方，省略時只顯示圖片。
+- 在內文圖片語法後面加上 `{width=70%}` 或 `{width=480px}` 可自訂寬度，例如 `![遊戲畫面](圖片網址 "操作示意"){width=70%}`。圖片維持原比例，且不超出內文寬度；沒有填就維持原本大小。
+- 清單依必填的 `sortDate` 由新到舊排序，接受 `YYYY`、`YYYY-MM` 或 `YYYY-MM-DD`。日期相同時按檔名排序。`time` 只顯示文字，不影響排序。
+
+```md
+---
+title: "作品名稱"
+summary: "卡片上的短介紹。"
+cover: "https://your-project.supabase.co/storage/v1/object/public/Portfolio/example.webp"
+time: "Summer 2026"
+sortDate: "2026-07"
+members: ["成員姓名"]
+tags: ["互動設計", "VR"]
+cardLinks:
+  - href: "https://example.com/project"
+    label: "查看專案"
+---
+
+## 作品介紹
+
+在這裡撰寫介紹。
+
+![遊戲介面的替代文字](https://your-project.supabase.co/storage/v1/object/public/Portfolio/detail.webp "玩家看到的任務介面")
+
+## 相關連結
+
+- [查看專案](https://example.com/project)
+```
 
 ## 本機開發
 
@@ -81,7 +122,8 @@ NEXT_PUBLIC_GA_ID=""
 
 - **空白 Supabase**：執行 `pnpm exec prisma migrate deploy` 套用 [初始 migration](prisma/migrations/0_baseline/migration.sql)，再另外匯入網站內容。
 - **既有資料庫**：不要重跑初始 SQL。只有在比對結構與遷移紀錄後，確認已符合 baseline 但未登記時，才使用 `pnpm exec prisma migrate resolve --applied 0_baseline`。
+- **作品資料**：Design、Programming 和 HCI 不再從 Supabase 資料表讀取；更新作品只需編輯 Markdown 並重新部署，不需套用作品欄位的 migration。舊資料表及歷史 migrations 保留。
 - **Vercel**：設定同一組環境變數，確認部署環境可連線到已初始化的 Supabase。
 
 > [!WARNING]
-> `pnpm exec prisma db seed` 會清空八張內容表，只能用在可重置的開發資料庫。
+> `pnpm exec prisma db seed` 會清空首頁、About 與 3D Works 的六張內容表，只能用在可重置的開發資料庫。不會寫入 Markdown 或三張舊作品資料表。

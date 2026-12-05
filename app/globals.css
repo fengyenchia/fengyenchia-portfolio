@@ -77,7 +77,6 @@ body {
 @layer components {
   .hero-local-name,
   .hero-motto,
-  .project-description,
   .about-copy,
   .about-specialties,
   .profile-name {
@@ -86,7 +85,6 @@ body {
 
   /* Give Chinese-heavy body copy a little more weight without changing headings. */
   .hero-motto,
-  .project-description,
   .about-intro,
   .about-detail {
     font-weight: 500;
