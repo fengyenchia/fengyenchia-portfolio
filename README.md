@@ -122,6 +122,7 @@ NEXT_PUBLIC_GA_ID=""
 
 - **空白 Supabase**：在新專案的 SQL Editor 執行 [schema.sql](schema.sql)，只建立目前使用的六張表與讀取政策。網站內容和 Storage 圖片需另外匯入；啟動前至少新增一筆 `Profile` 和一筆 `About_Content`。
 - **既有資料庫**：不要重跑 `schema.sql`。需要調整表格時，在 SQL Editor 執行當次的 SQL 變更，再同步更新 `schema.sql` 和 [schema.prisma](prisma/schema.prisma) 對應的模型。
+- **About 經歷**：在 Supabase 的 `About_Experience` 編輯。`category` 使用 `work`、`leadership` 或 `awards`；`organization`（公司／組織）和 `description`（內容）可留空。`year` 可填 `2026`、`2026/07` 或 `2026/07 - 2026/08`，網站會依起始時間將各類由新到舊排列。
 - **Prisma**：`schema.prisma` 描述網站使用的資料庫連線和資料模型。`pnpm exec prisma generate` 根據它產生 Prisma Client，不會建立或修改資料表。
 - **作品資料**：Design、Programming 和 HCI 讀取 Markdown；更新作品後重新部署即可，圖片仍沿用 Storage。
 - **Vercel**：設定同一組環境變數，確認部署環境可連線到已初始化的 Supabase。

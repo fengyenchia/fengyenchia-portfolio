@@ -13,11 +13,7 @@ export default async function About() {
       year: 'asc'
     }
   });
-  const aboutExperience = await db.about_Experience.findMany({
-    orderBy: {
-      year: 'asc'
-    }
-  });
+  const aboutExperience = await db.about_Experience.findMany();
   const aboutSkill = await db.about_Skill.findMany();
 
   return (

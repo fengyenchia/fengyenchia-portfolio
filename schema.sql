@@ -25,8 +25,11 @@ CREATE TABLE public."About_Education" (
 CREATE TABLE public."About_Experience" (
     "id" TEXT PRIMARY KEY DEFAULT gen_random_uuid(),
     "role" TEXT NOT NULL,
+    "organization" TEXT,
     "description" TEXT,
-    "year" TEXT NOT NULL
+    "year" TEXT NOT NULL,
+    "category" TEXT NOT NULL DEFAULT 'leadership'
+        CONSTRAINT about_experience_category_check CHECK ("category" IN ('work', 'leadership', 'awards'))
 );
 
 CREATE TABLE public."About_Skill" (

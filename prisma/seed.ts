@@ -47,6 +47,24 @@ async function main() {
   await prisma.about_Experience.createMany({
     data: [
       {
+        id: "d68f66af-0cdf-4e1f-a75f-798b06e3c2fc",
+        role: "暑期前端開發實習",
+        year: "2026",
+        category: "work",
+      },
+      {
+        id: "ae8b4e41-67ee-49a4-9bb3-29c49e91230d",
+        role: "openHCI Best Demo Award",
+        year: "2026/07",
+        category: "awards",
+      },
+      {
+        id: "1987c7a0-2d47-4023-88d8-d3b570fb8670",
+        role: "創意與設計小組專題金獎",
+        year: "2025",
+        category: "awards",
+      },
+      {
         role: "抓馬戲劇社 美宣",
         description: "",
         year: "2025/02 - Now",

@@ -12,13 +12,6 @@ interface About_Education {
   year: string;
 }
 
-interface About_Experience {
-  id: string;
-  role: string;
-  description: string | null;
-  year: string;
-}
-
 interface About_Skill {
   id: string;
   category: string;
@@ -27,6 +20,8 @@ interface About_Skill {
 
 import LogoLoop from '@/app/about/_components/LogoLoop';
 import SkillCard from '@/app/about/_components/skillCard';
+import ExperienceSection from './ExperienceSection';
+import type { About_Experience } from '@prisma/client';
 import FadeIn from "@/components/fadeIn";
 import { socialLinks } from "@/components/navigation";
 import { IconBrandBlender, IconBrandFacebook, IconBrandLinktree, IconBrandX, IconCode, IconWorld } from "@tabler/icons-react";
@@ -42,6 +37,13 @@ const socialLogos = [
 ];
 
 export default function AboutClient({ aboutContent, aboutEducation, aboutExperience, aboutSkill }: { aboutContent: About_Content[]; aboutEducation: About_Education[]; aboutExperience: About_Experience[]; aboutSkill: About_Skill[] }) {
+  const educationBySchool = new Map<string, About_Education[]>();
+  for (const education of aboutEducation) {
+    const programs = educationBySchool.get(education.school);
+    if (programs) programs.push(education);
+    else educationBySchool.set(education.school, [education]);
+  }
+
   return (
     <div className="flex flex-col gap-3 lg:gap-6 text-secondary w-full">
             {/* About */}
@@ -69,56 +71,24 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
 
                 <FadeIn className="grow w-full">
                   <div className="detail-text text-primary md:border-s border-primary/50 grow md:ps-4 space-y-2 md:space-y-4 w-full flex flex-col">
-                    {aboutEducation.map((edu) => (
-                      <div className="w-full" key={edu.id}>
-                        <div className="flex flex-col w-full md:ps-2 py-1 lg:py-2 rounded-inner hover:bg-white/20 hover:translate-x-1 hover:pr-2 transition-all duration-500">
-                          <div className="flex justify-between w-full">
-                            <p className="font-bold">{edu.school}</p>
-                            <p className="about-detail text-primary/80">
-                              {edu.year}
-                            </p>
-                          </div>
-                          <p className="about-detail about-copy text-primary/90">
-                            {edu.department}
-                          </p>
-
-                        </div>
+                    {Array.from(educationBySchool, ([school, programs]) => (
+                      <div key={school} className="w-full md:ps-2 py-1 lg:py-2 rounded-inner hover:bg-white/20 hover:translate-x-1 hover:pr-2 transition-all duration-500">
+                        <h3 className="mb-1 font-bold">{school}</h3>
+                        <ul className="grid gap-2 md:gap-1">
+                          {programs.map(({ id, department, year }) => (
+                            <li key={id} className="flex flex-col gap-0.5 md:flex-row md:items-baseline md:justify-between md:gap-4">
+                              <span className="about-detail about-copy text-primary/90">{department}</span>
+                              <span className="about-detail text-primary/80 md:shrink-0 md:text-end">{year}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     ))}
                   </div>
                 </FadeIn>
               </div>
     
-              {/* Experience */}
-              <div className="flex flex-col md:flex-row gap-2 md:gap-8 border border-primary/50 rounded-inner px-4 py-2 w-full">
-                <FadeIn>
-                  <div className="flex flex-row md:flex-col gap-2 md:gap-0 items-baseline text-primary md:w-24 shrink-0 pb-2 md:pb-0 border-b border-primary/50 md:border-0">
-                    <h2 className="font-serif font-bold my-0 lg:my-2">Experience</h2>
-                  </div>
-                </FadeIn>
-                <FadeIn>
-                  <div className="detail-text text-primary md:border-s border-primary/50 grow md:ps-4 space-y-4 flex flex-col w-full">
-                    {aboutExperience.map((exp) => (
-                      <div className="group w-full" key={exp.id}>
-                        <div className="flex flex-col gap-1 md:ps-2 py-1 lg:py-2 rounded-inner group-hover:bg-white/20 group-hover:translate-x-1 group-hover:pr-2 transition-all duration-500 w-full">
-                          
-                          <div className="flex justify-between items-baseline w-full gap-4">
-                            <p className="font-bold text-left">{exp.role}</p>
-                            <p className="about-detail text-end text-primary/80 shrink-0">
-                              {exp.year}
-                            </p>
-                          </div>
-                          
-                          <p className="about-detail about-copy text-primary/90 text-left pr-2 md:pr-4 whitespace-pre-line">
-                            {exp.description}
-                          </p>
-                          
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </FadeIn>
-              </div>
+              <ExperienceSection experiences={aboutExperience} />
 
             </div>
     
@@ -142,7 +112,7 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
     
     
             <div className="bg-blush-surface/30 rounded-inner p-4 w-full">
-              <h2 className="subtitle font-serif pb-3">Skill</h2>
+              <h2 className="subtitle font-serif pb-3">Skills</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
                 {/* skill */}
                 {aboutSkill.map((skill) => (

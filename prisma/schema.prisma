@@ -37,10 +37,12 @@ model About_Education {
 }
 
 model About_Experience {
-  id          String   @id @default(dbgenerated("gen_random_uuid()"))
-  role        String
-  description String?
-  year        String
+  id           String  @id @default(dbgenerated("gen_random_uuid()"))
+  role         String
+  organization String?
+  description  String?
+  year         String
+  category     String  @default("leadership")
 }
 
 model About_Skill {

@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import pageSeo from "./seo.json";
 
+function withPortfolioName(title: string): string {
+  return `${title}｜馮妍嘉 Yen-Chia Feng`;
+}
+
 export function getPageMetadata(page: keyof typeof pageSeo, canonical?: string): Metadata {
   const { title, description, shareTitle } = pageSeo[page];
 
   return {
-    title,
+    title: page === "home" ? title : withPortfolioName(title),
     description,
     alternates: canonical ? { canonical } : undefined,
     openGraph: {
@@ -23,7 +27,7 @@ export function getProjectMetadata({ title, description, path, image }: {
   path: string;
   image?: string;
 }): Metadata {
-  const pageTitle = `${title}｜馮妍嘉 Yen-Chia Feng`;
+  const pageTitle = withPortfolioName(title);
   const summary = description.replace(/\s+/g, " ").trim();
 
   return {
