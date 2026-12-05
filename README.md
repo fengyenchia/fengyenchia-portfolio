@@ -48,10 +48,10 @@ app/
 components/                  # 跨頁共用元件
 lib/                         # Prisma、SEO 與圖片尺寸設定
 prisma/
-├── schema.prisma            # 資料模型
-├── migrations/              # 資料庫遷移
+├── schema.prisma            # Prisma Client 的連線設定與資料模型
 └── seed.ts                  # 開發用範例資料
 public/                      # 圖片、影片和 fonts/ 字型檔
+schema.sql                   # 空白 Supabase 專案的建庫腳本
 ```
 
 - 頁面專用元件放在該頁的 `_components/`，共用元件放在 `components/`。
@@ -106,7 +106,7 @@ NEXT_PUBLIC_GA_ID=""
 | 變數 | 用途 |
 | --- | --- |
 | `DATABASE_URL` | 網站使用的資料庫連線 |
-| `DIRECT_URL` | Prisma migration 使用的直接連線 |
+| `DIRECT_URL` | Prisma CLI 使用的資料庫直接連線 |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics Measurement ID，選填 |
 
 - 啟動或建置前，確認資料庫至少已有一筆 `Profile` 和一筆 `About_Content`。
@@ -120,9 +120,10 @@ NEXT_PUBLIC_GA_ID=""
 
 ## 資料庫與部署
 
-- **空白 Supabase**：執行 `pnpm exec prisma migrate deploy` 套用 [初始 migration](prisma/migrations/0_baseline/migration.sql)，再另外匯入網站內容。
-- **既有資料庫**：不要重跑初始 SQL。只有在比對結構與遷移紀錄後，確認已符合 baseline 但未登記時，才使用 `pnpm exec prisma migrate resolve --applied 0_baseline`。
-- **作品資料**：Design、Programming 和 HCI 不再從 Supabase 資料表讀取；更新作品只需編輯 Markdown 並重新部署，不需套用作品欄位的 migration。舊資料表及歷史 migrations 保留。
+- **空白 Supabase**：在新專案的 SQL Editor 執行 [schema.sql](schema.sql)，只建立目前使用的六張表與讀取政策。網站內容和 Storage 圖片需另外匯入；啟動前至少新增一筆 `Profile` 和一筆 `About_Content`。
+- **既有資料庫**：不要重跑 `schema.sql`。需要調整表格時，在 SQL Editor 執行當次的 SQL 變更，再同步更新 `schema.sql` 和 [schema.prisma](prisma/schema.prisma) 對應的模型。
+- **Prisma**：`schema.prisma` 描述網站使用的資料庫連線和資料模型。`pnpm exec prisma generate` 根據它產生 Prisma Client，不會建立或修改資料表。
+- **作品資料**：Design、Programming 和 HCI 讀取 Markdown；更新作品後重新部署即可，圖片仍沿用 Storage。
 - **Vercel**：設定同一組環境變數，確認部署環境可連線到已初始化的 Supabase。
 
 > [!WARNING]

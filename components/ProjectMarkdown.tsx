@@ -71,11 +71,20 @@ const components: Components = {
   blockquote: ({ children }) => <blockquote className="border-s-2 border-primary/25 ps-4">{children}</blockquote>,
   hr: () => <hr className="border-primary/20" />,
   pre: ({ children }) => <pre className="overflow-x-auto rounded-inner bg-ink/5 p-3 text-sm">{children}</pre>,
-  a: ({ href, children }) => (
-    <a href={href} className="font-medium text-secondary underline decoration-secondary/50 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
-      {children}
-    </a>
-  ),
+  a: ({ href, children }) => {
+    const opensInNewTab = /^(?:https?:)?\/\//i.test(href ?? "");
+
+    return (
+      <a
+        href={href}
+        target={opensInNewTab ? "_blank" : undefined}
+        rel={opensInNewTab ? "noreferrer noopener" : undefined}
+        className="font-medium text-secondary underline decoration-secondary/50 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+      >
+        {children}
+      </a>
+    );
+  },
   img: MarkdownImage,
 };
 

@@ -57,9 +57,7 @@ export interface LogoLoopProps {
 
 const useResizeObserver = (
   callback: () => void,
-  elements: Array<React.RefObject<HTMLElement | null>>,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  _dependencies: unknown[]
+  elements: Array<React.RefObject<HTMLElement | null>>
 ) => {
   useEffect(() => {
     if (!window.ResizeObserver) {
@@ -83,9 +81,7 @@ const useResizeObserver = (
 
 const useImageLoader = (
   seqRef: React.RefObject<HTMLElement | null>,
-  onLoad: () => void,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  _dependencies: unknown[]
+  onLoad: () => void
 ) => {
   useEffect(() => {
     const images = (seqRef.current?.querySelectorAll('img') ?? []) as NodeListOf<HTMLImageElement>;
@@ -256,9 +252,9 @@ export const LogoLoop = memo(
       }
     }, [isVertical]);
 
-    useResizeObserver(updateDimensions, [containerRef, seqRef], [logos, gap, logoHeight, isVertical]);
+    useResizeObserver(updateDimensions, [containerRef, seqRef]);
 
-    useImageLoader(seqRef, updateDimensions, [logos, gap, logoHeight, isVertical]);
+    useImageLoader(seqRef, updateDimensions);
 
     useAnimationLoop(
       trackRef,
@@ -283,7 +279,7 @@ export const LogoLoop = memo(
       () =>
         [
           'logoloop',
-          isVertical ? 'logoloop--vertical' : 'logoloop--horizontal',
+          isVertical && 'logoloop--vertical',
           fadeOut && 'logoloop--fade',
           scaleOnHover && 'logoloop--scale-hover',
           className

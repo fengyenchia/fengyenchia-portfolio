@@ -2,8 +2,8 @@
 title: "尋找你的靈魂色票 - 心理測驗"
 summary: "一個用 Next.js 打造的心理測驗，玩家透過回答問題，找出專屬的靈魂色票。"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/programming/soul%20color.png"
-time: "2026"
-sortDate: "2026"
+time: "Spring 2026"
+sortDate: "2026-05"
 members: []
 cardLinks: [{"label":"查看網站","href":"https://114-2-web-112405033-hw2.vercel.app/"},{"label":"Github","href":"https://github.com/fengyenchia/114-2_web_112405033_hw2"}]
 tags: ["Next.js", "心理測驗"]

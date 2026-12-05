@@ -2,8 +2,8 @@
 title: "Figma 作品"
 summary: "個人線上名片"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/design/figma.png"
-time: "2025"
-sortDate: "2025"
+time: "Spring 2026"
+sortDate: "2026-05"
 members: []
 cardLinks: [{"label":"查看專案","href":"https://www.figma.com/proto/MJ8HnHLQ8dUah2NoTTYiv5?node-id=1-2"}]
 tags: ["Resume"]

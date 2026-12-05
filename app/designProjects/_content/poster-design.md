@@ -2,8 +2,8 @@
 title: "海報設計"
 summary: "接案"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/design/poster.png"
-time: "2025"
-sortDate: "2025"
+time: "2023 Fall-Present"
+sortDate: "2023"
 members: []
 cardLinks: [{"label":"查看專案","href":"https://fengyenchia.github.io/my-page/arts/post/post.html"}]
 tags: ["Photoshop","Illustrator"]

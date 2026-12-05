@@ -25,7 +25,6 @@ interface About_Skill {
   tags: string[];
 }
 
-import type { ComponentType } from "react";
 import LogoLoop from '@/app/about/_components/LogoLoop';
 import SkillCard from '@/app/about/_components/skillCard';
 import FadeIn from "@/components/fadeIn";
@@ -41,13 +40,6 @@ const socialLogos = [
   { node: <IconBrandBlender />, title: "my 3d website", href: "https://112405033.weebly.com/" },
   { node: <IconBrandLinktree />, title: "linkTree", href: "https://linktr.ee/yenchia" },
 ];
-
-type LogoLoopPropsLocal = {
-  logos: typeof socialLogos;
-  [key: string]: unknown;
-};
-
-const TypedLogoLoop: ComponentType<LogoLoopPropsLocal> = LogoLoop as ComponentType<LogoLoopPropsLocal>;
 
 export default function AboutClient({ aboutContent, aboutEducation, aboutExperience, aboutSkill }: { aboutContent: About_Content[]; aboutEducation: About_Education[]; aboutExperience: About_Experience[]; aboutSkill: About_Skill[] }) {
   return (
@@ -168,7 +160,7 @@ export default function AboutClient({ aboutContent, aboutEducation, aboutExperie
             <div className="mt-auto pt-5 flex justify-center w-full overflow-hidden">
               <div className="w-full max-w-2xl overflow-hidden">
                 <div className="h-10 text-primary">
-                  <TypedLogoLoop
+                  <LogoLoop
                     logos={socialLogos}
                     speed={100}
                     direction="right"

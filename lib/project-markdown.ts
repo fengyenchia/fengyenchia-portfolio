@@ -11,7 +11,6 @@ type CardLink = { href: string; label: string };
 export type Project = {
   id: string;
   section: ProjectSection;
-  canonicalSection: ProjectSection;
   title: string;
   summary: string;
   cover: string;
@@ -23,10 +22,6 @@ export type Project = {
   markdown: string;
 };
 
-type ListingOverride = { section: ProjectSection; cardLinks?: CardLink[] };
-type CatalogEntry = { project: Project; filename: string; listings: ListingOverride[] };
-
-const projectSections = Object.keys(projectListPaths) as ProjectSection[];
 const safeProjectSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const defaultCardLabels = {
   design: ["查看專案"],
@@ -71,12 +66,12 @@ function readUrl(value: unknown, field: string): string {
   throw new Error(`${field} must be an HTTP(S) URL or a root-relative path.`);
 }
 
-function readCardLinks(value: unknown, section: ProjectSection, field: string): CardLink[] {
+function readCardLinks(value: unknown, section: ProjectSection): CardLink[] {
   if (value == null) return [];
-  if (!Array.isArray(value)) throw new Error(`${field} must be a list of links.`);
+  if (!Array.isArray(value)) throw new Error("cardLinks must be a list of links.");
 
   return value.map((link: unknown, index) => {
-    const path = `${field}[${index}]`;
+    const path = `cardLinks[${index}]`;
     if (!isRecord(link)) throw new Error(`${path} must have an href and an optional label.`);
     const href = readUrl(link.href, `${path}.href`);
     if (!href) throw new Error(`${path}.href is required.`);
@@ -85,22 +80,7 @@ function readCardLinks(value: unknown, section: ProjectSection, field: string): 
   });
 }
 
-function readListings(value: unknown, primarySection: ProjectSection): ListingOverride[] {
-  if (value == null) return [];
-  if (!isRecord(value)) throw new Error("listings must map project sections to overrides.");
-
-  return Object.entries(value).map(([key, override]) => {
-    const section = projectSections.find((candidate) => candidate === key);
-    if (!section || section === primarySection) throw new Error(`Invalid alternate section: listings.${key}.`);
-    if (!isRecord(override)) throw new Error(`listings.${key} must be an object.`);
-    const cardLinks = override.cardLinks === undefined
-      ? undefined
-      : readCardLinks(override.cardLinks, section, `listings.${key}.cardLinks`);
-    return { section, cardLinks };
-  });
-}
-
-function parseProjectFile(source: string, section: ProjectSection, id: string, filename: string): CatalogEntry {
+function parseProjectFile(source: string, section: ProjectSection, id: string, filename: string): Project {
   try {
     const content = source.replace(/^\uFEFF/, "");
     const frontmatter = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(content);
@@ -118,22 +98,17 @@ function parseProjectFile(source: string, section: ProjectSection, id: string, f
       : readText(metadata.time, "time");
 
     return {
-      filename,
-      listings: readListings(metadata.listings, section),
-      project: {
-        id,
-        section,
-        canonicalSection: section,
-        title,
-        summary: readText(metadata.summary, "summary"),
-        cover: readUrl(metadata.cover, "cover"),
-        time,
-        sortDate: readRequiredProjectSortDate(metadata.sortDate),
-        members: readTextList(metadata.members, "members"),
-        tags: [...new Set(readTextList(metadata.tags, "tags"))],
-        cardLinks: readCardLinks(metadata.cardLinks, section, "cardLinks"),
-        markdown: content.slice(frontmatter[0].length).trim(),
-      },
+      id,
+      section,
+      title,
+      summary: readText(metadata.summary, "summary"),
+      cover: readUrl(metadata.cover, "cover"),
+      time,
+      sortDate: readRequiredProjectSortDate(metadata.sortDate),
+      members: readTextList(metadata.members, "members"),
+      tags: [...new Set(readTextList(metadata.tags, "tags"))],
+      cardLinks: readCardLinks(metadata.cardLinks, section),
+      markdown: content.slice(frontmatter[0].length).trim(),
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -141,59 +116,26 @@ function parseProjectFile(source: string, section: ProjectSection, id: string, f
   }
 }
 
-async function readSection(section: ProjectSection): Promise<CatalogEntry[]> {
+export const getProjects = cache(async (section: ProjectSection): Promise<Project[]> => {
   const directory = join(process.cwd(), "app", projectListPaths[section].slice(1), "_content");
   try {
     const entries = await readdir(directory, { withFileTypes: true });
-    return await Promise.all(entries.filter((entry) => entry.isFile() && entry.name.endsWith(".md")).map(async (entry) => {
+    const projects = await Promise.all(entries.filter((entry) => entry.isFile() && entry.name.endsWith(".md")).map(async (entry) => {
       const id = entry.name.slice(0, -3);
       const filename = join(directory, entry.name);
       if (!safeProjectSlug.test(id)) throw new Error(`Project filename must be a lowercase slug, such as my-project.md: ${filename}`);
       return parseProjectFile(await readFile(filename, "utf8"), section, id, filename);
     }));
+    return projects.sort((left, right) =>
+      right.sortDate.localeCompare(left.sortDate) || left.id.localeCompare(right.id),
+    );
   } catch (error) {
     if (error instanceof Error && "code" in error && error.code === "ENOENT" && "path" in error && error.path === directory) {
       return [];
     }
     throw error;
   }
-}
-
-const readCatalog: () => Promise<Record<ProjectSection, Project[]>> = cache(async () => {
-  const entries = (await Promise.all(projectSections.map(readSection))).flat();
-  const projects: Record<ProjectSection, Project[]> = { design: [], programming: [], hci: [] };
-  const sourcesByPath = new Map<string, string>();
-
-  function registerProject(project: Project, filename: string) {
-    const key = `${project.section}/${project.id}`;
-    const duplicate = sourcesByPath.get(key);
-    if (duplicate) throw new Error(`Duplicate project route ${key} in ${filename} and ${duplicate}.`);
-    sourcesByPath.set(key, filename);
-    projects[project.section].push(project);
-  }
-
-  for (const { project, filename, listings } of entries) {
-    registerProject(project, filename);
-    for (const { section, cardLinks } of listings) {
-      registerProject({
-        ...project,
-        section,
-        cardLinks: cardLinks ?? project.cardLinks,
-      }, filename);
-    }
-  }
-
-  for (const section of projectSections) {
-    projects[section].sort((left, right) =>
-      right.sortDate.localeCompare(left.sortDate) || left.id.localeCompare(right.id),
-    );
-  }
-  return projects;
 });
-
-export async function getProjects(section: ProjectSection): Promise<Project[]> {
-  return (await readCatalog())[section];
-}
 
 export async function findProject(section: ProjectSection, id: string): Promise<Project | null> {
   if (!safeProjectSlug.test(id)) return null;

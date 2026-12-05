@@ -2,8 +2,8 @@
 title: "角色設計"
 summary: "創意與設計"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/design/character.png"
-time: "2025"
-sortDate: "2025"
+time: "Spring 2025"
+sortDate: "2025-04"
 members: []
 cardLinks: [{"label":"查看專案","href":"https://fengyenchia.github.io/my-page/arts/character/character.html"}]
 tags: ["手工書","Illustrator"]

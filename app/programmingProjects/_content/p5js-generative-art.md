@@ -2,8 +2,8 @@
 title: "P5.js 生成式藝術"
 summary: "使用 p5.js 創作的作品。"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/programming/p5js.png"
-time: "2025"
-sortDate: "2025"
+time: "Fall 2025–Spring 2026"
+sortDate: "2026-02"
 members: []
 cardLinks: [{"label":"查看網站","href":"https://openprocessing.org/user/522490#sketches"},{"label":"EditArt","href":"https://www.editart.xyz/user/tz2RZFK3wYNAmrypca9JexAkUgNnEzYhBkX2"}]
 tags: ["p5.js", "生成式藝術"]

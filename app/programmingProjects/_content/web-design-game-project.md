@@ -2,9 +2,9 @@
 title: "Web 程式設計 - 遊戲專題"
 summary: "我在這個專題中，負責撰寫程式、設計其中一個小關卡、以及整合整體流程。"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/programming/web.png"
-time: "2026"
-sortDate: "2026"
-members: ["宋書緹", "周湧秝", "馮妍嘉", "陳柏硯", "王浩川"]
+time: "Spring 2026"
+sortDate: "2026-06"
+members: ["馮妍嘉", "宋書緹", "周湧秝", "陳柏硯", "王浩川"]
 cardLinks: [{"label":"查看網站","href":"https://final-web-design-dusky.vercel.app/"},{"label":"Github","href":"https://github.com/Sou-Hisa/finalWebDesign"}]
 tags: ["網頁遊戲", "關卡設計"]
 ---

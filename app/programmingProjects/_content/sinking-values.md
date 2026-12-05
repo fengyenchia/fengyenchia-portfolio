@@ -2,8 +2,8 @@
 title: "Sinking Values - 結合 LLM 的心理測驗"
 summary: "一個用 Next.js 和 Gemini AI 打造的沉浸式心理測驗，玩家置身於一艘逐漸下沉的船，透過一連串抉擇，最終發掘內心深處核心價值觀。"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/programming/sinking%20values.png"
-time: "2026"
-sortDate: "2026"
+time: "Summer 2026"
+sortDate: "2026-07"
 members: []
 cardLinks: [{"label":"查看網站","href":"https://sinking-values.vercel.app/"},{"label":"Github","href":"https://github.com/fengyenchia/sinking_values"}]
 tags: ["Next.js", "Gemini AI"]

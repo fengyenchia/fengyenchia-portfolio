@@ -2,8 +2,8 @@
 title: "遊戲化專題"
 summary: "美學概論"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/design/gatherTown.png"
-time: "2025"
-sortDate: "2025"
+time: "Spring 2025"
+sortDate: "2025-06"
 members: []
 cardLinks: [{"label":"查看專案","href":"https://www.notion.so/21416d8cb3a8807aa89ac427c4bb30f7"}]
 tags: ["八角理論","化學"]

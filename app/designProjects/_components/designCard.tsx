@@ -24,12 +24,12 @@ export default function DesignCard({ project }: { project: Project }) {
           </div>
         )}
         <div className="flex flex-col gap-4">
-          <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-2">
-            <div className="flex min-w-0 flex-col gap-1">
-              <h2 className="subtitle wrap-break-word decoration-secondary/50 underline-offset-4 group-hover/project-link:underline group-focus-visible/project-link:underline">{title}</h2>
-              {membersId && <p id={membersId} className="wrap-anywhere text-sm text-primary italic">{members.join(", ")}</p>}
+          <div className="flex min-w-0 flex-col gap-1">
+            <div className="flex flex-col items-start gap-1 md:flex-row md:gap-4">
+              <h2 className="subtitle min-w-0 wrap-break-word decoration-secondary/50 underline-offset-4 group-hover/project-link:underline group-focus-visible/project-link:underline md:flex-1">{title}</h2>
+              <ProjectTimeBadge value={time} />
             </div>
-            <ProjectTimeBadge value={time} />
+            {membersId && <p id={membersId} className="wrap-anywhere text-sm text-primary italic">{members.join(", ")}</p>}
           </div>
           {summary && <p className="project-description text-primary">{summary}</p>}
         </div>

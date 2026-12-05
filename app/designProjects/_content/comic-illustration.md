@@ -2,8 +2,8 @@
 title: "漫畫"
 summary: "圖像與文創"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/design/comic.png"
-time: "2025"
-sortDate: "2025"
+time: "Fall 2024"
+sortDate: "2024-09"
 members: []
 cardLinks: [{"label":"查看專案","href":"https://fengyenchia.github.io/my-page/arts/comic/comic.html"}]
 tags: ["Illustrator"]

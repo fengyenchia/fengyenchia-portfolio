@@ -2,8 +2,8 @@
 title: "side project - p5.js 作品管理網頁"
 summary: "編寫 p5.js 程式可以在線上編輯器或是本機執行，不過線上版的有檔案儲存大小限制，且不支持熱鍵使用；而本機執行則面臨重複複製套件、浪費電腦空間的痛點。為了解決此問題，我開發了一個 p5.js 專案管理工具。利用 Node.js 建立自動化腳本，每次只需在終端機輸入一行命令即可產生新專案。這個工具的重點是共用核心套件，讓不同專案間不需要重複存放相同的 library 檔案，不僅節省空間，更能透過統一的介面有效管理與展示多個作品。"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/programming/p5jsWebsite.png"
-time: "2026"
-sortDate: "2026"
+time: "Spring 2026"
+sortDate: "2026-02"
 members: []
 cardLinks: [{"label":"查看網站","href":"https://fengyenchia.github.io/p5-project-archive/"},{"label":"Github","href":"https://github.com/fengyenchia/p5-project-archive"}]
 tags: ["p5.js", "Node.js"]

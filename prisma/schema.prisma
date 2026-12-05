@@ -9,7 +9,7 @@
 datasource db {
   provider  = "postgresql"
   url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL") // 告訴 Prisma 6：在 migrate 遷移時走 5432 直連通道，防止卡死
+  directUrl = env("DIRECT_URL")
 }
 
 generator client {
@@ -49,27 +49,6 @@ model About_Skill {
   tags        String[]
 }
 
-model DesignProjects {
-  id          String   @id(map: "DesignProject_pkey") @default(dbgenerated("gen_random_uuid()"))
-  title       String
-  description String
-  imgSrc      String
-  tags         String[]
-  url         String
-}
-
-model ProgrammingProjects {
-  id                 String   @id(map: "ProgrammingProject_pkey") @default(dbgenerated("(gen_random_uuid())::text"))
-  title              String
-  year               String
-  description        String
-  imgSrc             String
-  website1_url       String
-  website1_url_word  String   @default("查看網站")
-  website2_url       String
-  website2_url_word  String   @default("Github")
-}
-
 model ThreeDWorks {
   id                 String   @id @default(dbgenerated("gen_random_uuid()"))
   title              String
@@ -80,5 +59,4 @@ model ThreeDWorks {
   enlargeScale       String?
 }
 
-// 更新新的資料庫：npx prisma migrate dev --name add_[資料庫名稱(全小寫)]
-// 更新原有資料庫欄位：npx prisma migrate dev --name add_[資料庫名稱(全小寫)]_[新增的欄位名稱]
+// 空白 Supabase 使用根目錄的 schema.sql 建庫；Prisma CLI 讀取此檔以產生 Prisma Client。

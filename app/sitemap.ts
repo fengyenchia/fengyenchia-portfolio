@@ -16,7 +16,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const detailPaths = [
     ...(hciProjects.length > 0 ? [projectListPaths.hci] : []),
     ...[...designProjects, ...programmingProjects, ...hciProjects]
-      .filter(({ section, canonicalSection }) => section === canonicalSection)
       .map(({ id, section }) => projectDetailPath(section, id)),
   ];
 

@@ -2,8 +2,8 @@
 title: "Javascript 應用程式設計 - 遊戲專題"
 summary: "我在這個專題中，負責技術（javascript、p5.js）的部分。"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/programming/js.png"
-time: "2025"
-sortDate: "2025"
+time: "Fall 2025"
+sortDate: "2025-09"
 members: []
 cardLinks: [{"label":"查看網站","href":"https://fengyenchia.github.io/js_final_project/public/00/"},{"label":"Github","href":"https://github.com/fengyenchia/js_final_project"}]
 tags: ["JavaScript", "p5.js"]

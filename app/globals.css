@@ -8,7 +8,6 @@
   --font-ui-mono: var(--font-geist-mono), var(--font-chinese-text);
   --portfolio-primary: #6A7282;
   --portfolio-secondary: #5E6674;
-  --portfolio-accent: #9396A1;
 }
 
 @theme static {
@@ -31,7 +30,6 @@
 
   --color-secondary: var(--portfolio-secondary);
   --color-primary: var(--portfolio-primary);
-  --color-accent: var(--portfolio-accent);
   --color-blush-surface: var(--color-red-50);
   --color-blush-shadow: var(--color-red-200);
   --color-surface-panel: color-mix(in oklab, var(--color-white) 10%, transparent);
@@ -162,21 +160,22 @@ body {
   }
 
   .project-tag {
-    padding-inline: 0.75rem;
-    padding-block: 0.375rem;
-    border-radius: 9999px;
-    background-color: rgb(255 255 255 / 32%);
     color: var(--portfolio-secondary);
-    font-family: var(--font-ui-mono);
     font-size: 0.75rem;
-    font-weight: 500;
     line-height: 1rem;
-    letter-spacing: 0.025em;
-  }
 
-  @supports (color: color-mix(in lab, red, red)) {
-    .project-tag {
-      background-color: var(--color-surface-tag);
+    @variant md {
+      padding-inline: 0.75rem;
+      padding-block: 0.375rem;
+      border-radius: 9999px;
+      background-color: rgb(255 255 255 / 32%);
+      font-family: var(--font-ui-mono);
+      font-weight: 500;
+      letter-spacing: 0.025em;
+
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: var(--color-surface-tag);
+      }
     }
   }
 

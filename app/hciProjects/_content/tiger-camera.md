@@ -2,7 +2,7 @@
 title: "Tiger Camera"
 summary: "一台結合實體快門、NFC 領取和手機後製的 DIY 相機。拍完可以在機身回看，再用手機領取照片、加上拍立得相框，自己決定要下載或公開。"
 cover: "https://raw.githubusercontent.com/fengyenchia/tiger-camera/main/assets/showcase/tiger-camera.png"
-time: "2026 Summer"
+time: "Summer 2026"
 sortDate: "2026-08"
 cardLinks:
   - href: "https://github.com/fengyenchia/tiger-camera"

@@ -12,7 +12,6 @@ interface VideoCardProps {
   title: string;
   aspect?: string;
   scaleClass?: string;
-  poster?: string;
 }
 
 const portfolioStorage = "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio";
@@ -25,7 +24,8 @@ function getVideoPoster(videoUrl: string) {
   return videoNumber ? `/3d/posters/${videoNumber}.webp` : "/og-image.webp";
 }
 
-export default function Video({ videoUrl, year, title, aspect = "aspect-video", scaleClass = "scale-90", poster = getVideoPoster(videoUrl) }: VideoCardProps) {
+export default function Video({ videoUrl, year, title, aspect = "aspect-video", scaleClass = "scale-90" }: VideoCardProps) {
+  const poster = getVideoPoster(videoUrl);
   const [isOpen, setIsOpen] = useState(false);
   const [dialogRef, animate] = useAnimate<HTMLDialogElement>();
   const exitAnimation = useRef<ReturnType<typeof animate> | null>(null);

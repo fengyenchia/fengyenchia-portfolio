@@ -2,8 +2,8 @@
 title: "Figma 作品"
 summary: "解謎遊戲 - 完美人設的代價"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/design/figma_2.png"
-time: "2025"
-sortDate: "2025"
+time: "Spring 2026"
+sortDate: "2026-06"
 members: []
 cardLinks: [{"label":"查看專案","href":"https://www.figma.com/proto/bdzyi2jP0SbqMH5EG1bjW8/%E5%B0%88%E9%A1%8C?node-id=434-2320&p=f&viewport=2486%2C385%2C0.31&t=eBxwKEDJ3WgyVrOh-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=434%3A2320&page-id=4%3A7"}]
 tags: ["社群媒體焦慮"]
@@ -18,3 +18,4 @@ tags: ["社群媒體焦慮"]
 ## 相關連結
 
 - [體驗 Figma 解謎原型](https://www.figma.com/proto/bdzyi2jP0SbqMH5EG1bjW8/%E5%B0%88%E9%A1%8C?node-id=434-2320&p=f&viewport=2486%2C385%2C0.31&t=eBxwKEDJ3WgyVrOh-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=434%3A2320&page-id=4%3A7)
+- [Demo 影片](https://www.youtube.com/watch?v=4jtI9Bz9wtg)

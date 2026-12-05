@@ -58,15 +58,6 @@
   margin-bottom: var(--logoloop-gap);
 }
 
-.logoloop__item:last-child {
-  margin-right: var(--logoloop-gap);
-}
-
-.logoloop--vertical .logoloop__item:last-child {
-  margin-right: 0;
-  margin-bottom: var(--logoloop-gap);
-}
-
 .logoloop__node {
   display: inline-flex;
   align-items: center;

@@ -2,10 +2,10 @@
 title: "AR 遊戲專題"
 summary: "創意與設計 - 小組專題 金獎"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/design/ar.png"
-time: "2025"
-sortDate: "2025"
+time: "Spring 2025"
+sortDate: "2025-06"
 members: ["柯琴卉", "馮妍嘉", "王榮溱", "林昕妤"]
-cardLinks: [{"label":"查看專案","href":"https://drive.google.com/file/d/1BMg7HhCWwqQwmG8YZTqHS4bn-g0yXduX/view?usp=sharing"}]
+cardLinks: [{"label":"查看專案","href":"https://drive.google.com/file/d/1BMg7HhCWwqQwmG8YZTqHS4bn-g0yXduX/view"}]
 tags: ["AR","Illustrator"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Resume Arena 作品"
 summary: "個人創作"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/design/arena.png"
-time: "2025"
-sortDate: "2025"
+time: "Summer 2025"
+sortDate: "2025-08"
 members: []
 cardLinks: [{"label":"查看專案","href":"https://fengyenchia.github.io/my-page/arts/resolume_arena_work/resolume_arena.html"}]
 tags: ["VJ"]

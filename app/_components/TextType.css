@@ -9,13 +9,10 @@
   opacity: 1;
 }
 
-.text-type__cursor--hidden {
-  display: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .text-type__cursor {
     animation-name: text-type-cursor-blink;
+    animation-duration: 0.5s;
     animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
     animation-iteration-count: infinite;
     animation-direction: alternate;

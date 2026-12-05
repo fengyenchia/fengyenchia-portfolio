@@ -1,21 +1,20 @@
 import type { NextConfig } from "next";
 
-const projectContent = [
-  "./app/designProjects/_content/*.md",
-  "./app/programmingProjects/_content/*.md",
-  "./app/hciProjects/_content/*.md",
-];
+const projectContent = {
+  design: ["./app/designProjects/_content/*.md"],
+  programming: ["./app/programmingProjects/_content/*.md"],
+  hci: ["./app/hciProjects/_content/*.md"],
+};
 
 const nextConfig: NextConfig = {
-  // Each project route can access all sources to resolve cross-listed projects.
   outputFileTracingIncludes: {
-    "/designProjects": projectContent,
-    "/designProjects/*": projectContent,
-    "/programmingProjects": projectContent,
-    "/programmingProjects/*": projectContent,
-    "/hciProjects": projectContent,
-    "/hciProjects/*": projectContent,
-    "/sitemap.xml": projectContent,
+    "/designProjects": projectContent.design,
+    "/designProjects/*": projectContent.design,
+    "/programmingProjects": projectContent.programming,
+    "/programmingProjects/*": projectContent.programming,
+    "/hciProjects": projectContent.hci,
+    "/hciProjects/*": projectContent.hci,
+    "/sitemap.xml": Object.values(projectContent).flat(),
   },
   async headers() {
     return [
@@ -24,12 +23,6 @@ const nextConfig: NextConfig = {
         source: "/fonts/:family(noto-sans-tc|geist-mono)/:hash([a-f0-9]{16}).woff2",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
-    ];
-  },
-  async redirects() {
-    return [
-      { source: "/designProject", destination: "/designProjects", permanent: true },
-      { source: "/programmingProject", destination: "/programmingProjects", permanent: true },
     ];
   },
   images: {

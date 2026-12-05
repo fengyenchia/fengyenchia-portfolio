@@ -29,7 +29,7 @@ export async function getProjectPageMetadata(section: ProjectSection, params: Pr
   return getProjectMetadata({
     title: project.title,
     description: project.summary,
-    path: projectDetailPath(project.canonicalSection, project.id),
+    path: projectDetailPath(project.section, project.id),
     image: project.cover || undefined,
   });
 }

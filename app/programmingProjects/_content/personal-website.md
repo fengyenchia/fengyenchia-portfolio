@@ -2,8 +2,8 @@
 title: "personal website"
 summary: "用 Next.js 框架開發的個人網站，並搭配 React, Tailwind CSS 來製作。"
 cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfolio/programming/website.png"
-time: "2026"
-sortDate: "2026"
+time: "Spring 2026-Present"
+sortDate: "2026-03"
 members: []
 cardLinks: [{"label":"查看網站","href":"https://www.fengyenchia.com/"},{"label":"Github","href":"https://github.com/fengyenchia/fengyenchia-portfolio"}]
 tags: ["Next.js", "Tailwind CSS"]
