@@ -32,7 +32,7 @@ const socialLogos = [
   { node: <IconBrandFacebook />, title: "facebook", href: "https://www.facebook.com/fengyenchia0504/" },
   { node: <IconCode />, title: "openproccessing", href: "https://openprocessing.org/user/522490/" },
   { node: <IconWorld />, title: "my website", href: "http://fengyenchia.github.io/my-page/" },
-  { node: <IconBrandBlender />, title: "my 3d website", href: "https://112405033.weebly.com/" },
+  { node: <IconBrandBlender />, title: "my 3d website", href: "https://blender-portfolio.fengyenchia.com/" },
   { node: <IconBrandLinktree />, title: "linkTree", href: "https://linktr.ee/yenchia" },
 ];
 
