@@ -84,7 +84,7 @@ export default function Video({ videoUrl, year, title, aspect = "aspect-video", 
         className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none items-center justify-center border-0 bg-black/60 p-4 backdrop-blur-sm open:flex backdrop:bg-transparent"
       >
         <div className="relative max-h-full max-w-full">
-          <button type="button" aria-label={`關閉 ${title} 影片`} onClick={closeVideo} className="absolute right-3 top-3 z-10 inline-flex items-center justify-center rounded-inner bg-black/45 p-2 text-white transition hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><IconX size={20} aria-hidden="true" /></button>
+          <button type="button" aria-label={`關閉 ${title} 影片`} onClick={closeVideo} className="absolute right-3 top-3 z-10 inline-flex items-center justify-center rounded-inner bg-black/45 p-2 text-white transition hover:bg-black/70"><IconX size={20} aria-hidden="true" /></button>
           {isOpen && (
             <video src={videoUrl} poster={poster} title={title} aria-label={title} autoPlay loop controls playsInline className={`max-h-[80vh] max-w-full rounded-inner ${scaleClass}`} />
           )}
@@ -94,7 +94,7 @@ export default function Video({ videoUrl, year, title, aspect = "aspect-video", 
       <FadeIn>
         <div className="flex w-full flex-col gap-3 md:flex-row">
           <div className="content-end md:w-[40%]"><p className="detail-text text-primary">{year}</p><p className="subtitle">{title}</p></div>
-          <button type="button" aria-label={`開啟 ${title} 影片`} aria-haspopup="dialog" onClick={openVideo} className={`group relative w-full overflow-hidden rounded-inner text-left shadow-md shadow-blush-shadow/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary ${aspect}`}>
+          <button type="button" aria-label={`開啟 ${title} 影片`} aria-haspopup="dialog" onClick={openVideo} className={`group relative w-full overflow-hidden rounded-inner text-left shadow-md shadow-blush-shadow/50 ${aspect}`}>
             <Image
               src={poster}
               alt=""

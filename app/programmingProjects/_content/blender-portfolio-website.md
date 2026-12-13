@@ -5,13 +5,13 @@ cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfo
 time: "Summer 2026"
 sortDate: "2026"
 members: []
-cardLinks: [{"label":"查看網站","href":"https://blender-portfolio.fengyenchia.com/"},{"label":"Github","href":"https://github.com/fengyenchia/blender-portfolio-website"}]
+cardLinks: [{"label":"查看網站","href":"https://blender-portfolio.fengyenchia.com/"},{"label":"GitHub","href":"https://github.com/fengyenchia/blender-portfolio-website"}]
 tags: ["Blender", "MDX"]
 ---
 
 ## 作品介紹
 
-這個網站用來整理我的 Blender 課程作品。除了展示完成的動畫，也放入製作過程、節點截圖和可下載的 Blender 檔。像是 Computer Animation 第 11 週的鏈條作業，頁面除了展示環鏈和自行車鏈的結果，也用節點圖和影片說明參數如何改變鏈條。
+這個網站用來整理我的 Blender 課程作品。除了展示完成的動畫，也放入製作過程、節點截圖和可下載的 Blender 檔案。
 
 ## 網站怎麼整理作品
 
@@ -20,5 +20,4 @@ tags: ["Blender", "MDX"]
 ## 相關連結
 
 - [查看 Blender 作品集](https://blender-portfolio.fengyenchia.com/)
-- [第 11 週鏈條作業的 MDX](https://github.com/fengyenchia/blender-portfolio-website/blob/main/markdown/homework/computer-animation/CG_HW11.mdx)
 - [GitHub 原始碼](https://github.com/fengyenchia/blender-portfolio-website)

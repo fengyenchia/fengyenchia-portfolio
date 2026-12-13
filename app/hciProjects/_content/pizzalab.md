@@ -29,6 +29,8 @@ Pizzalab 是 OpenHCI ’26 的小組作品，獲得 Best Demo Award。遊戲以 
 
 ## 相關連結
 
-- [查看海報（PDF）](https://hsupingjhao.info/assets/pdf/Pizzalab_poster.pdf)
-- [瀏覽作品牆](https://hsupingjhao.info/projects/pizzalab/gallery/)
+- [Poster](https://hsupingjhao.info/assets/pdf/Pizzalab_poster.pdf)
+- [Player Gallery](https://hsupingjhao.info/projects/pizzalab/gallery/)
+- [Demo Video](https://www.youtube.com/watch?v=xnFiFFxm-k8)
 - [GitHub 原始碼](https://github.com/KendellHsu/Pizzala)
+- [GitHub Player Gallery 原始碼](https://github.com/fengyenchia/pizzalab-display-wall)

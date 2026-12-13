@@ -100,11 +100,6 @@
   opacity: 0.8;
 }
 
-.logoloop__link:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-
 .logoloop--fade::before,
 .logoloop--fade::after {
   content: '';

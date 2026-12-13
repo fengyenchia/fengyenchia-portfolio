@@ -74,7 +74,7 @@ export default function MobileMenu({ profile: person }: { profile: NavigationPro
     <>
       <header className="sticky top-0 flex w-full items-center gap-3 py-4 pl-6 shadow-lg lg:hidden">
         <div className="absolute right-0 top-1/2 z-100 -translate-y-1/2 pr-4">
-          <button type="button" aria-label="開啟選單" aria-haspopup="dialog" aria-expanded={open} aria-controls="mobile-navigation" onClick={openMenu} className="inline-flex items-center justify-center rounded-inner border border-white/40 bg-white/10 p-2 text-white transition-all hover:bg-white/20 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <button type="button" aria-label="開啟選單" aria-haspopup="dialog" aria-expanded={open} aria-controls="mobile-navigation" onClick={openMenu} className="inline-flex items-center justify-center rounded-inner border border-white/40 bg-white/10 p-2 text-white transition-all hover:bg-white/20 active:scale-95">
             {open ? <IconX aria-hidden="true" /> : <IconMenu2 aria-hidden="true" />}
           </button>
         </div>
@@ -106,7 +106,7 @@ export default function MobileMenu({ profile: person }: { profile: NavigationPro
         className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[320px] max-w-[80vw] overflow-clip border-0 bg-blush-surface/70 p-0 text-gray-700 shadow-2xl backdrop:backdrop-blur-xs"
       >
           <div className="relative h-full w-full">
-            <button type="button" aria-label="關閉選單" onClick={closeMenu} className="absolute right-0 top-4 z-10 mr-4 inline-flex items-center justify-center rounded-inner border border-secondary/20 bg-white/25 p-2 transition hover:bg-white/60 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"><IconX aria-hidden="true" /></button>
+            <button type="button" aria-label="關閉選單" onClick={closeMenu} className="absolute right-0 top-4 z-10 mr-4 inline-flex items-center justify-center rounded-inner border border-secondary/20 bg-white/25 p-2 transition hover:bg-white/60 active:scale-95"><IconX aria-hidden="true" /></button>
             <div className="custom-scrollbar absolute flex h-full w-full flex-col overflow-y-auto px-4 pb-4 pt-24">
               <div className="flex min-h-full flex-col">
                 <nav aria-label="主要導覽" className="nav-label flex flex-col gap-4 text-center font-mono">
@@ -120,7 +120,7 @@ export default function MobileMenu({ profile: person }: { profile: NavigationPro
                         aria-current={current}
                         onNavigate={closeMenu}
                         onClick={() => sendGAEvent("event", "menu_click", { item_name: item.itemName, menu_type: "mobile_burger" })}
-                        className={`w-full rounded-inner border py-2 transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${current ? "border-secondary/40 bg-white/70" : "border-secondary/20 bg-white/25 hover:bg-white/60"}`}
+                        className={`w-full rounded-inner border py-2 transition duration-300 ${current ? "border-secondary/40 bg-white/70" : "border-secondary/20 bg-white/25 hover:bg-white/60"}`}
                       >
                         {item.label}
                       </Link>

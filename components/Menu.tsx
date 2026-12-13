@@ -36,7 +36,7 @@ export default function Menu({ profile: person }: { profile: NavigationProfile }
               rel={opensInNewTab ? "noreferrer noopener" : undefined}
               aria-label={label}
               onClick={() => sendGAEvent("event", "social_click", { platform, menu_type: "desktop_sidebar" })}
-              className="inline-flex h-10 w-10 items-center justify-center transition hover:scale-110 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex h-10 w-10 items-center justify-center transition hover:scale-110 hover:text-red-200"
             >
               <Icon size={24} stroke={1.8} />
             </a>

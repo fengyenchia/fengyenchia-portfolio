@@ -5,7 +5,7 @@ cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfo
 time: "Spring 2026"
 sortDate: "2026-05"
 members: []
-cardLinks: [{"label":"查看網站","href":"https://114-2-web-112405033-hw2.vercel.app/"},{"label":"Github","href":"https://github.com/fengyenchia/114-2_web_112405033_hw2"}]
+cardLinks: [{"label":"查看網站","href":"https://114-2-web-112405033-hw2.vercel.app/"},{"label":"GitHub","href":"https://github.com/fengyenchia/114-2_web_112405033_hw2"}]
 tags: ["Next.js", "心理測驗"]
 ---
 

@@ -5,7 +5,7 @@ cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfo
 time: "Spring 2026"
 sortDate: "2026-02"
 members: []
-cardLinks: [{"label":"查看網站","href":"https://fengyenchia.github.io/p5-project-archive/"},{"label":"Github","href":"https://github.com/fengyenchia/p5-project-archive"}]
+cardLinks: [{"label":"查看網站","href":"https://fengyenchia.github.io/p5-project-archive/"},{"label":"GitHub","href":"https://github.com/fengyenchia/p5-project-archive"}]
 tags: ["p5.js", "Node.js"]
 ---
 
@@ -17,7 +17,7 @@ tags: ["p5.js", "Node.js"]
 
 我用 Node.js 寫了一個腳本，從範本建立新資料夾，設定頁面標題，並把作品名稱、簡介和縮圖設定加進作品清單。每件作品各自保留自己的程式和素材，但 p5.js 等共用函式庫只存一份。
 
-展示頁會從清單產生卡片。點擊預覽圖或卡片，就能開啟對應的作品頁面，直接看草圖跑起來。
+作品以卡片呈現在清單中，點選卡片即可開啟對應的作品。
 
 ## 相關連結
 

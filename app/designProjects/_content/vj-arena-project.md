@@ -13,10 +13,12 @@ tags: ["VJ"]
 
 這些動畫使用 Resolume Arena 製作。
 
-## 自由
+## Breakthrough
 
-突如其來的大雪象徵外在的限制與阻礙。濃密的雪和模糊的視線，映照出現實中無法控制的壓力與束縛。然而，內心對自由的渴望仍試著突破這些阻礙，最終找到自己的方向。
+作品以純粹的黑白高反差為基底，將無盡延伸的馬路轉化為層層排列的百葉窗。
 
-![〈自由〉的影片畫面](https://fengyenchia.github.io/my-page/arts/resolume_arena_work/play.png)
+人在猶豫的時候，眼前的路很容易變成困住自己的柵欄。畫面中不斷撕裂的波紋與震盪的光影，猶如內心反覆拉扯的聲響；但百葉窗並非真正的阻隔，只要伸手撥開，光便會照進來。無須畏懼眼前的阻礙，心之所向，即刻前行。
 
-[觀看〈自由〉影片](https://fengyenchia.github.io/my-page/arts/resolume_arena_work/play.mp4)
+![〈Breakthrough〉的影片畫面](https://fengyenchia.github.io/my-page/arts/resolume_arena_work/play.png)
+
+[觀看〈Breakthrough〉影片](https://www.instagram.com/reel/DN5KJfFjUBw)

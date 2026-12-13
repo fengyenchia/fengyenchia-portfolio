@@ -79,7 +79,7 @@ const components: Components = {
         href={href}
         target={opensInNewTab ? "_blank" : undefined}
         rel={opensInNewTab ? "noreferrer noopener" : undefined}
-        className="font-medium text-secondary underline decoration-secondary/50 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+        className="font-medium text-secondary underline decoration-secondary/50 underline-offset-4"
       >
         {children}
       </a>

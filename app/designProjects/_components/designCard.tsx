@@ -9,14 +9,14 @@ export default function DesignCard({ project }: { project: Project }) {
   const membersId = members.length ? `project-${id}-members` : undefined;
 
   return (
-    <article className="group flex w-full flex-col gap-4 rounded-inner bg-surface-card p-4 shadow-lg shadow-primary/8 transition-transform duration-500 hover:-translate-y-0.5 md:p-6">
+    <article className="project-card group flex w-full flex-col gap-4 rounded-inner bg-surface-card p-4 shadow-lg shadow-primary/8 md:p-6">
       <Link
         href={projectDetailPath("design", id)}
         prefetch={false}
         transitionTypes={["page-navigation"]}
         aria-label={`查看介紹：${title}`}
         aria-describedby={membersId}
-        className="group/project-link flex w-full flex-col gap-5 rounded-inner focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+        className="group/project-link flex w-full flex-col gap-5 rounded-inner"
       >
         {cover && (
           <div className="relative aspect-5/3 w-full overflow-hidden rounded-nested bg-black/70">
@@ -26,7 +26,7 @@ export default function DesignCard({ project }: { project: Project }) {
         <div className="flex flex-col gap-4">
           <div className="flex min-w-0 flex-col gap-1">
             <div className="flex flex-col items-start gap-1 md:flex-row md:gap-4">
-              <h2 className="subtitle min-w-0 wrap-break-word decoration-secondary/50 underline-offset-4 group-hover/project-link:underline group-focus-visible/project-link:underline md:flex-1">{title}</h2>
+              <h2 className="subtitle min-w-0 wrap-break-word decoration-secondary/50 md:flex-1">{title}</h2>
               <ProjectTimeBadge value={time} />
             </div>
             {membersId && <p id={membersId} className="wrap-anywhere text-sm text-primary italic">{members.join(", ")}</p>}
@@ -37,7 +37,7 @@ export default function DesignCard({ project }: { project: Project }) {
       {cardLinks.length > 0 && (
         <div className="mt-auto flex flex-col gap-3">
           {cardLinks.map(({ href, label }, index) => (
-            <a key={`${href}-${index}`} href={href} target="_blank" rel="noreferrer noopener" className="project-action inline-flex w-full items-center justify-center rounded-inner bg-white/30 px-4 py-3 text-secondary transition-colors hover:bg-white/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">
+            <a key={`${href}-${index}`} href={href} target="_blank" rel="noreferrer noopener" className="project-action inline-flex w-full items-center justify-center rounded-inner bg-white/30 px-4 py-3 text-secondary transition-colors hover:bg-white/50 hover:text-primary">
               {label}
             </a>
           ))}

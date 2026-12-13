@@ -38,7 +38,7 @@ export default function ExhibitionVideo({
         loop
         muted
         playsInline
-        className="absolute inset-0 h-full w-full object-cover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+        className="absolute inset-0 h-full w-full object-cover"
       >
         你的瀏覽器無法播放這段影片。
       </video>
@@ -55,7 +55,7 @@ export default function ExhibitionVideo({
       <Image src={poster} alt="" fill unoptimized className="object-cover" />
       <span
         aria-hidden="true"
-        className="relative grid size-11 place-items-center rounded-full bg-black/65 text-white transition-colors group-hover/play:bg-black/85 group-focus-visible/play:outline-2 group-focus-visible/play:outline-offset-2 group-focus-visible/play:outline-white motion-reduce:transition-none"
+        className="relative grid size-11 place-items-center rounded-full bg-black/65 text-white transition-colors group-hover/play:bg-black/85 motion-reduce:transition-none"
       >
         <IconPlayerPlayFilled size={19} />
       </span>

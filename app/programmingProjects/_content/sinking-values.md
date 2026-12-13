@@ -5,7 +5,7 @@ cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfo
 time: "Summer 2026"
 sortDate: "2026-07"
 members: []
-cardLinks: [{"label":"查看網站","href":"https://sinking-values.vercel.app/"},{"label":"Github","href":"https://github.com/fengyenchia/sinking_values"}]
+cardLinks: [{"label":"查看網站","href":"https://sinking-values.vercel.app/"},{"label":"GitHub","href":"https://github.com/fengyenchia/sinking_values"}]
 tags: ["Next.js", "Gemini AI"]
 ---
 

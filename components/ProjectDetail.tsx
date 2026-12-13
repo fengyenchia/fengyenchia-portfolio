@@ -34,11 +34,11 @@ export default function ProjectDetail({
             href={backHref}
             transitionTypes={["page-navigation"]}
             aria-label={`回到 ${backLabel}`}
-            className="group inline-flex size-11 items-center self-start rounded-nested text-secondary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+            className="group inline-flex size-11 items-center self-start rounded-nested text-secondary"
           >
             <IconArrowLeft
               aria-hidden="true"
-              className="size-6 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:-translate-x-1 motion-safe:group-focus-visible:-translate-x-1"
+              className="size-6 motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-out motion-safe:group-hover:-translate-x-0.5 motion-safe:group-focus-visible:-translate-x-1"
             />
           </Link>
           <div className="flex flex-col gap-x-6 gap-y-3 md:flex-row md:items-baseline">
@@ -55,7 +55,7 @@ export default function ProjectDetail({
                           <Link
                             href="/about"
                             transitionTypes={["page-navigation"]}
-                            className="text-secondary underline decoration-secondary/50 underline-offset-4 hover:decoration-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+                            className="text-secondary underline decoration-secondary/50 underline-offset-4 hover:decoration-secondary"
                           >
                             {member}
                           </Link>

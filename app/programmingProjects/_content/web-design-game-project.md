@@ -5,7 +5,7 @@ cover: "https://uxrfpzacouohafjxkwmu.supabase.co/storage/v1/object/public/Portfo
 time: "Spring 2026"
 sortDate: "2026-06"
 members: ["馮妍嘉", "宋書緹", "周湧秝", "陳柏硯", "王浩川"]
-cardLinks: [{"label":"查看網站","href":"https://final-web-design-dusky.vercel.app/"},{"label":"Github","href":"https://github.com/Sou-Hisa/finalWebDesign"}]
+cardLinks: [{"label":"查看網站","href":"https://final-web-design-dusky.vercel.app/"},{"label":"GitHub","href":"https://github.com/Sou-Hisa/finalWebDesign"}]
 tags: ["網頁遊戲", "關卡設計"]
 ---
 

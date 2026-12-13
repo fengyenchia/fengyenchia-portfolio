@@ -9,9 +9,7 @@ cardLinks: [{"label":"查看專案","href":"https://www.notion.so/21416d8cb3a880
 tags: ["八角理論","化學"]
 ---
 
-## 《在遊戲中綻放煙火——從線上遊戲中看見焰色反應之美》
-
-美學概論 期末報告
+# 《在遊戲中綻放煙火——從線上遊戲中看見焰色反應之美》
 
 ## 透過線上遊戲，如何發現焰色反應的美？
 
@@ -44,9 +42,9 @@ Gather Town 是在幾年前疫情時代下，常被使用來開會或線上互�
 
 ### 關於此案例的「美」或「美感經驗」
 
-- 視覺形式的美：使用色彩鮮明、細節豐富且風格統一的地圖設計與角色設計，模擬當時郁永河的旅途看見的人事物。
-- 賦予意義的美：從歷史的角度出發，搭配北投琉穴記節錄、具體歷史資料和講解影片，讓玩家邊走邊讀歷史、聽故事，展現知識的美。
-- 數位遊戲美學：設計有趣的角色對話框（要靠近才看得到）、有邏輯的路徑規劃（河流上無法走動），並透過鍵盤、滑鼠操作角色移動，增加體驗與沉浸感。
+- **視覺形式的美：** 使用色彩鮮明、細節豐富且風格統一的地圖設計與角色設計，模擬當時郁永河的旅途看見的人事物。
+- **賦予意義的美：** 從歷史的角度出發，搭配北投琉穴記節錄、具體歷史資料和講解影片，讓玩家邊走邊讀歷史、聽故事，展現知識的美。
+- **數位遊戲美學：** 設計有趣的角色對話框（要靠近才看得到）、有邏輯的路徑規劃（河流上無法走動），並透過鍵盤、滑鼠操作角色移動，增加體驗與沉浸感。
 
 ## 期末作品的遊戲流程
 
@@ -70,7 +68,7 @@ Gather Town 是在幾年前疫情時代下，常被使用來開會或線上互�
 
 [在 Notion 原報告查看煙火圖碎片](https://www.notion.so/21416d8cb3a8807aa89ac427c4bb30f7#21516d8cb3a880588a69c2b749701a2e)
 
-註：煙火圖是透過 Leonardo AI 生成。
+*註：煙火圖是透過 Leonardo AI 生成。*
 
 ### 4. 路途的彩蛋
 
@@ -97,7 +95,7 @@ Gather Town 是在幾年前疫情時代下，常被使用來開會或線上互�
 
 ### 遊戲中各種嵌入 Gather Town 物件中的內容
 
-#### 影片
+#### **影片**
 
 - [遊戲開頭](https://youtu.be/NPSqiLLJgfc)
 - [認識焰色反應的基本原理](https://youtu.be/S3jULgo6Tv4)
@@ -105,7 +103,7 @@ Gather Town 是在幾年前疫情時代下，常被使用來開會或線上互�
 - [遊戲即將結束的煙火畫面](https://youtu.be/h1vD3QPQP3Q)
 - [遊戲結尾](https://youtu.be/K5K6vTOTU-k)
 
-#### 互動簡報
+#### **互動簡報**
 
 - [焰色反應在生活中的應用：煙火](https://view.genially.com/68276d3fdbff5115eccf97c8/interactive-content-)
 - [能階躍遷示意圖](https://view.genially.com/68283ed181b48f0a32a76e99/interactive-content-)
@@ -113,17 +111,17 @@ Gather Town 是在幾年前疫情時代下，常被使用來開會或線上互�
 - [關卡一前提介紹](https://view.genially.com/6820293a8c55175106272801/interactive-content-)
 - [關卡一【焰色練習場】](https://view.genially.com/681f7c618c5517510696dcc6/interactive-content-)
 
-#### 卡片
+#### **卡片**
 
 [所有卡片](https://app.notion.com/p/21516d8cb3a880ce99e4d6e46cb08ff7)
 
-#### 關卡規則說明圖片（關卡一的規則說明以影片呈現，故無圖片）
+#### **關卡規則說明圖片（關卡一的規則說明以影片呈現，故無圖片）**
 
 ![關卡二規則說明](https://lh7-rt.googleusercontent.com/docsz/AD_4nXfkR3zkfYxuOwCZYD0W8cvt4L4B26MealmTUoATe3kDDJWUo8qgv_jHoSEdhdkfMQ-cDhuMsEWrDcz1OqLDbp8XtDwxr7HZBN6ujmW9L56MmbI0FLWL0WB1oqqVUVOgdHAsW9-J8Q?key=_WFfLftNvPBr2yN5zta_1LsM)
 
 ![關卡三規則說明](https://lh7-rt.googleusercontent.com/docsz/AD_4nXdHHNAF6_g5ufDKAXDWdmIw2VgGFKuB43JWsmC3Syv7zmQSf2IY9qn4QNIBbvENpp7ZnyuD858FUNb6FmsUIVDji1pP1Q3z9oxvpnGqq07KtcFHITLkv75rcRPPomFhKWACqJCp?key=_WFfLftNvPBr2yN5zta_1LsM)
 
-#### 成員介紹圖片
+#### **成員介紹圖片**
 
 - 三個 NPC（以不同顏色、形狀組成來區分角色的職位與個性）
 
@@ -143,7 +141,7 @@ Gather Town 是在幾年前疫情時代下，常被使用來開會或線上互�
 
 ![焰之星居民設計三](https://lh7-rt.googleusercontent.com/docsz/AD_4nXd62WD2EVFFEahrs9m73JcUvHG_dELiqN9cXhA11E-ZSpz7wlg5fBLBjCuctTMzPCWFWiUQMbnHi7X8ZHSPYPU1X1wFCVGm7h7p5vR0BTIGVdQveLXLJYZJixiy88xWsz5XfL6g?key=_WFfLftNvPBr2yN5zta_1LsM)
 
-#### 其他圖片
+#### **其他圖片**
 
 - 實驗日誌 & 禮物兌換表
 
